@@ -1,8 +1,6 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import IsleModal from "./IsleModal";
-import { authors as authorData } from "../../../authors/authors";
-import AuthorFooter from "../../../components/AuthorFooter";
 
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
@@ -11,7 +9,7 @@ const MONTH_NAMES = [
 
 const MonthCalendar = ({ data, yearMonth }) => {
   const navigate = useNavigate();
-  const [activeIsle, setActiveIsle] = useState(null);
+  const [selectedIsle, setSelectedIsle] = useState(null);
 
   const [yearStr, monthStr] = yearMonth.split("-");
   const year = parseInt(yearStr, 10);
@@ -19,15 +17,15 @@ const MonthCalendar = ({ data, yearMonth }) => {
 
   return (
     <div className="month-calendar">
-      <button className="back-link" onClick={() => navigate("/post/monthly-roundup")}>
+      {/* <button className="back-link" onClick={() => navigate("/post/monthly-roundup")}>
         ← All Months
-      </button>
+      </button> */}
 
       <div className="roundup-page-header">
-        <div className="roundup-eyebrow">Board of Supervisors</div>
+        {/* <div className="roundup-eyebrow">Board of Supervisors</div> */}
         <h1 className="roundup-page-title">{MONTH_NAMES[monthIndex]} Roundup</h1>
         <p className="roundup-page-subtitle">Your monthly digest of city governance</p>
-        {data?.authors && data.authors.length > 0 && (
+        {/* {data?.authors && data.authors.length > 0 && (
           <div className="roundup-authors">
             {data.authors.map((key) => authorData[key] && (
               <AuthorFooter
@@ -37,10 +35,10 @@ const MonthCalendar = ({ data, yearMonth }) => {
               />
             ))}
           </div>
-        )}
+        )} */}
       </div>
 
-      {data?.headline_stats && (
+      {/* {data?.headline_stats && (
         <div className="roundup-stat-cards">
           {data.headline_stats.map((stat, i) => (
             <div key={i} className="roundup-stat-card">
@@ -49,21 +47,28 @@ const MonthCalendar = ({ data, yearMonth }) => {
             </div>
           ))}
         </div>
-      )}
+      )} */}
 
-      <p className="roundup-isles-intro">
+      {/* <p className="roundup-isles-intro">
         We extracted {data?.isles?.length ?? "a few"} key areas of interest from
         the world of SF local politics in the month of {MONTH_NAMES[monthIndex]}.
         Click on each sticky note to learn more!
-      </p>
+      </p> */}
+
+      <div className="main-story-format">
+        <img src="/img/beya.jpg" alt="Main story" />
+        <h1>{data?.mainStoryTitle || "Beya's Back"}</h1>
+        <h3>{data?.mainStorySubtitle || "This is Beya's area, and we're just living in it."}</h3>
+      </div>
 
       {data?.isles && data.isles.length > 0 && (
         <div className="isle-sticky-board">
           {data.isles.map((isle, i) => (
             <button
               key={isle.id}
+              type="button"
               className={`isle-sticky-note isle-sticky-note--${(i % 4) + 1}`}
-              onClick={() => setActiveIsle(isle)}
+              onClick={() => setSelectedIsle(isle)}
             >
               <span className="isle-sticky-title">{isle.title}</span>
               {isle.stats && isle.stats.map((stat, j) => (
@@ -77,7 +82,14 @@ const MonthCalendar = ({ data, yearMonth }) => {
         </div>
       )}
 
-      <IsleModal isle={activeIsle} onClose={() => setActiveIsle(null)} />
+      {selectedIsle && (
+        <IsleModal isle={selectedIsle} onClose={() => setSelectedIsle(null)} />
+      )}
+
+      <button className="back-link" onClick={() => navigate("/post/monthly-roundup")}>
+        ← All Months
+      </button>
+
     </div>
   );
 };

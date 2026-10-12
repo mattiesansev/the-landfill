@@ -6,7 +6,8 @@ const CATEGORIES = {
   ALL: "all",
   HISTORICAL: "historical",
   POLITICS: "politics",
-  FIELD_NOTES: "field-notes"
+  FIELD_NOTES: "field-notes",
+  ROUNDUPS: "roundups"
 };
 
 const TitleRow = () => {
@@ -16,12 +17,14 @@ const TitleRow = () => {
 
   // Check if we're on an article page (any /post/... route)
   const isArticlePage = location.pathname.startsWith("/post/");
+  const isRoundupPage = location.pathname.startsWith("/post/monthly-roundup");
 
   return (
     <div className="title_row">
       <div className="container">
         <Link to="/" className="nav-logo">
           <img src={Logo} alt="The Bay Area Data Dump" />
+          <span className="nav-title">Bay Area Data Dump</span>
         </Link>
 
         {!isArticlePage && (
@@ -43,6 +46,12 @@ const TitleRow = () => {
               to="/?category=politics"
             >
               Local Politics
+            </Link>
+            <Link
+              className={`nav-link ${isRoundupPage ? 'active' : ''}`}
+              to="/post/monthly-roundup"
+            >
+              Monthly Roundups
             </Link>
             <Link
               className={`nav-link ${activeCategory === CATEGORIES.FIELD_NOTES ? 'active' : ''}`}

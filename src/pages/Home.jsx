@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import rentControlCover from "/src/rent_control.jpeg"
 import supervisorCover from "/src/img/RepsMap.png"
@@ -6,11 +6,9 @@ import { authors } from "../authors/authors";
 import landfillCover from "/src/header.jpg"
 import aboutUsCover from "../img/group_photo.jpg"
 import ReactGA from 'react-ga4';
-import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Logo from "../img/logo_transparent.png"
 import treeArticleCover from "../img/cover_tree_article.png"
-
 
 ReactGA.initialize('G-NR2T70PVBG');
 
@@ -31,15 +29,6 @@ const Home = () => {
   }, [location]);
 
   const posts = [
-    {
-      id: "monthly-roundup",
-      title: "Board of Supervisors Monthly Roundup",
-      desc: "A monthly digest of the most discussed and debated topics from the SF Board of Supervisors.",
-      img: supervisorCover,
-      imgFit: "contain",
-      authors: [authors.mattie],
-      category: CATEGORIES.POLITICS
-    },
     {
       id: "urban-forestry-history",
       title: "The History of San Francisco's Urban Forest",
@@ -90,13 +79,6 @@ const Home = () => {
 
   return (
     <div className="home">
-      <div className="section-header">
-        <Link to="/" className="logo-link">
-          <img src={Logo} alt="The Bay Area Data Dump" className="home-logo" />
-        </Link>
-        <h1 className="section-heading">The Bay Area Data Dump</h1>
-        <p className="section-subheading">The Bay Area Data Dump is a local news blog run by four San Francisco residents and enthusiasts. Come hang out with us while we write about anything and everything that we find interesting about the Bay Area, from abandoned landfills to scenic bus routes!</p>
-      </div>
       <div className="posts">
         {filteredPosts.length > 0 ? (
           filteredPosts.map((post) => (
