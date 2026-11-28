@@ -35,8 +35,7 @@ const Home = () => {
       id: "how-board-works",
       title: "How the Board of Supervisors Works",
       desc: "Dive into how the board of supervisors functions in San Francisco",
-      img: supervisorCover,
-      imgFit: "contain",
+      img: "/img/city_hall_cover.jpg",
       authors: [authors.mattie],
       category: CATEGORIES.POLITICS
     },

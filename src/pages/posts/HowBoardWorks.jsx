@@ -378,6 +378,20 @@ const HowBoardWorks = () => {
             postDate="April 19, 2026"
             authorName={authors["mattie"]["name"]}
           />
+          <figure className="hbw-cover">
+            <img src="/img/city_hall_cover.jpg" alt="San Francisco City Hall's dome and facade under a clear blue sky" />
+            <figcaption>
+              Photo:{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:San_Francisco_City_Hall._(37843070504).jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Bernard Spragg / Wikimedia Commons
+              </a>{" "}
+              (CC0)
+            </figcaption>
+          </figure>
           <p className="hbw-body">
             The Board of Supervisors is the legislative branch of the City and County of San
             Francisco. The Board is made up of eleven members, with each member representing

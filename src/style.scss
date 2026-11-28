@@ -1684,6 +1684,29 @@ $hbw-mobile: 770px;
     }
   }
 
+  .hbw-cover {
+    margin: 0 0 32px;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: 50% 40%;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #718096;
+
+      a {
+        color: inherit;
+      }
+    }
+  }
+
   .hbw-meta {
     font-size: 15px;
     color: #718096;
