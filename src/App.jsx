@@ -13,6 +13,7 @@ import UrbanForestryHistory from "./pages/posts/UrbanForestryHistory"
 import MonthlyRoundup from "./pages/posts/MonthlyRoundup"
 import HowBoardWorks from "./pages/posts/HowBoardWorks"
 import AffordableHousingBonds from "./pages/posts/AffordableHousingBonds"
+import SaekReport from "./pages/posts/SaekReport"
 
 const Layout = () => {
   return (
@@ -75,6 +76,11 @@ const router = createBrowserRouter([
       {
         path: "/post/affordable-housing-bonds",
         element: <AffordableHousingBonds />
+      },
+      {
+        // Unlisted draft: do not link to this from anywhere on the site
+        path: "/post/saek-2026-draft-7q4m",
+        element: <SaekReport />
       },
     ],
   },
