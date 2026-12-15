@@ -1467,10 +1467,10 @@
       max-width: 880px;
       margin: 0;
       font-family: "Roboto Condensed", sans-serif;
-      font-size: clamp(52px, 5.6vw, 94px);
+      font-size: clamp(44px, 4.5vw, 74px);
       font-weight: 600;
       letter-spacing: -0.055em;
-      line-height: 0.9;
+      line-height: 0.94;
     }
 
     .lead-dek {
@@ -1478,10 +1478,10 @@
       margin: 16px 0 0;
       color: #55b91d;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(28px, 3vw, 48px);
+      font-size: clamp(23px, 2.3vw, 36px);
       font-style: italic;
       font-weight: 500;
-      line-height: 0.98;
+      line-height: 1.02;
     }
 
     .story-rail {
@@ -1895,7 +1895,7 @@
       }
 
       .lead-story h1 {
-        font-size: 48px;
+        font-size: 40px;
       }
 
       .rail-story {
