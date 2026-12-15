@@ -20,13 +20,11 @@ const TitleRow = () => {
         <span className="publication-title">Bay Area Data Dump</span>
       </Link>
       <nav className="category-nav" aria-label="Story sections">
-        <Link className={activeCategory === CATEGORIES.ALL ? "active" : ""} to="/">The Dashboard</Link>
-        <Link to="/post/affordable-housing-bonds">Housing</Link>
-        <Link className={activeCategory === CATEGORIES.HISTORICAL ? "active" : ""} to="/?category=historical">History</Link>
-        <Link className={activeCategory === CATEGORIES.POLITICS ? "active" : ""} to="/?category=politics">Politics</Link>
+        <Link className={activeCategory === CATEGORIES.HISTORICAL ? "active" : ""} to="/?category=historical">Historical Deep Dives</Link>
+        <Link className={activeCategory === CATEGORIES.POLITICS ? "active" : ""} to="/?category=politics">Local Politics</Link>
         <Link className={activeCategory === CATEGORIES.FIELD_NOTES ? "active" : ""} to="/?category=field-notes">Field Notes</Link>
         <Link to="/post/about">About</Link>
-        <a href="#newsletter">Newsletter</a>
+        <Link to="/post/contact">Contact</Link>
       </nav>
     </header>
   )
