@@ -121,7 +121,6 @@ const Home = () => {
         <Link className="lead-story" to={`/post/${lead.id}`}>
           <div className="lead-image">
             <img src={lead.img} alt="" />
-            <span className="image-label">Data deep dive</span>
             <span className="image-credit">BADD / Staff</span>
           </div>
           <StoryMeta eyebrow={lead.eyebrow} />
@@ -176,7 +175,6 @@ const Home = () => {
         <section className="more-section">
           <div className="section-title-row">
             <div>
-              <p className="section-kicker">From the newsroom</p>
               <h2>More stories</h2>
             </div>
             <Link to="/post/about">Meet our team <span aria-hidden="true">→</span></Link>
