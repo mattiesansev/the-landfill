@@ -6,6 +6,7 @@ import supervisorCover from "/src/img/RepsMap.png"
 import landfillCover from "/src/header.jpg"
 import aboutUsCover from "../img/group.jpg"
 import treeArticleCover from "../img/cover_tree_article.png"
+import Logo from "../img/logo_transparent.png"
 
 ReactGA.initialize("G-NR2T70PVBG")
 
@@ -199,7 +200,6 @@ const Home = () => {
 
       <section className="newsletter-section" id="newsletter">
         <div className="newsletter-message">
-          <p className="section-kicker">Stay in the loop</p>
           <h2>Join the Data Dump!</h2>
           <p>Be the first to hear about new articles and updates to the blog.</p>
           <a
@@ -211,12 +211,7 @@ const Home = () => {
             Join the newsletter <span aria-hidden="true">→</span>
           </a>
         </div>
-        <div className="newsletter-art" aria-hidden="true">
-          <span className="newsletter-ring newsletter-ring-one" />
-          <span className="newsletter-ring newsletter-ring-two" />
-          <span className="newsletter-ring newsletter-ring-three" />
-          <span className="newsletter-line" />
-        </div>
+        <img className="newsletter-logo" src={Logo} alt="" />
       </section>
     </main>
   )

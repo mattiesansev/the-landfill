@@ -3817,7 +3817,7 @@ $hbw-mobile: 770px;
 // Inset newsletter card based on the supplied mint-and-blue reference.
 .app > .container > .home .newsletter-section {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(230px, 31%);
+  grid-template-columns: minmax(0, 1fr) 385px;
   gap: 0;
   width: min(100% - 72px, 1440px);
   margin: 0 auto 96px;
@@ -3837,12 +3837,8 @@ $hbw-mobile: 770px;
     padding: 52px clamp(36px, 7vw, 110px);
     box-sizing: border-box;
 
-    .section-kicker {
-      color: #408f35;
-    }
-
     h2 {
-      margin: 10px 0 14px;
+      margin: 0 0 14px;
       font-size: clamp(48px, 5.5vw, 78px);
     }
 
@@ -3863,45 +3859,13 @@ $hbw-mobile: 770px;
     color: var(--white);
   }
 
-  .newsletter-art {
-    position: relative;
-    min-height: 310px;
-    overflow: hidden;
-    background: #0787cc;
-  }
-
-  .newsletter-ring {
-    position: absolute;
-    top: 50%;
-    left: 58%;
-    border: 2px solid rgba(170, 239, 210, 0.78);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .newsletter-ring-one {
-    width: 100px;
-    height: 100px;
-  }
-
-  .newsletter-ring-two {
-    width: 180px;
-    height: 180px;
-  }
-
-  .newsletter-ring-three {
-    width: 270px;
-    height: 270px;
-  }
-
-  .newsletter-line {
-    position: absolute;
-    right: -10%;
-    bottom: 36px;
-    left: -10%;
-    height: 2px;
-    background: #aaefd2;
-    transform: rotate(-3deg);
+  .newsletter-logo {
+    align-self: center;
+    justify-self: start;
+    width: 385px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
   }
 }
 
@@ -3916,13 +3880,10 @@ $hbw-mobile: 770px;
       padding: 46px 28px;
     }
 
-    .newsletter-art {
-      min-height: 120px;
-    }
-
-    .newsletter-ring {
-      top: 52%;
-      left: 72%;
+    .newsletter-logo {
+      justify-self: center;
+      width: min(78vw, 320px);
+      margin: -20px 0 22px;
     }
   }
 }
