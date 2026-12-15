@@ -131,7 +131,6 @@ const Home = () => {
         <aside className="story-rail" aria-label="Latest stories">
           <div className="rail-heading">
             <span>Latest stories</span>
-            <span>Bay Area</span>
           </div>
           {rail.map((post) => (
             <Link className="rail-story" to={`/post/${post.id}`} key={post.id}>
