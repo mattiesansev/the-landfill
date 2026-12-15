@@ -1,133 +1,221 @@
-import React from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import React, { useEffect } from "react"
+import { Link, useLocation, useSearchParams } from "react-router-dom"
+import ReactGA from "react-ga4"
 import rentControlCover from "/src/rent_control.jpeg"
 import supervisorCover from "/src/img/RepsMap.png"
-import { authors } from "../authors/authors";
 import landfillCover from "/src/header.jpg"
 import aboutUsCover from "../img/group.jpg"
-import ReactGA from 'react-ga4';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import Logo from "../img/logo_transparent.png"
 import treeArticleCover from "../img/cover_tree_article.png"
 
-
-ReactGA.initialize('G-NR2T70PVBG');
+ReactGA.initialize("G-NR2T70PVBG")
 
 const CATEGORIES = {
   ALL: "all",
   HISTORICAL: "historical",
   POLITICS: "politics",
-  FIELD_NOTES: "field-notes"
-};
+  FIELD_NOTES: "field-notes",
+}
+
+const posts = [
+  {
+    id: "how-board-works",
+    eyebrow: "City Hall",
+    title: "How the Board of Supervisors Works",
+    desc: "A clear guide to the people, committees, and decisions shaping San Francisco.",
+    img: "/img/city_hall_cover.jpg",
+    category: CATEGORIES.POLITICS,
+  },
+  {
+    id: "urban-forestry-history",
+    eyebrow: "Environment",
+    title: "The History of San Francisco's Urban Forest",
+    desc: "From sand dunes and sidewalks to the city’s evolving urban canopy.",
+    img: treeArticleCover,
+    category: CATEGORIES.HISTORICAL,
+  },
+  {
+    id: "rent-control-analysis",
+    eyebrow: "Housing",
+    title: "Rent control, taxes, and community uproar in San Francisco",
+    desc: "A timeline and history of rent control since the 1970s.",
+    img: rentControlCover,
+    category: CATEGORIES.HISTORICAL,
+  },
+  {
+    id: "bay-area-landfills",
+    eyebrow: "Regional history",
+    title: "Mapping the Bay Area’s abandoned landfills",
+    desc: "An analysis and visualization of abandoned and illegal landfills across the region.",
+    img: landfillCover,
+    category: CATEGORIES.HISTORICAL,
+  },
+  {
+    id: "monthly-roundup",
+    eyebrow: "City Hall",
+    title: "Board of Supervisors Monthly Roundup",
+    desc: "The most discussed and debated topics from San Francisco’s Board of Supervisors.",
+    img: supervisorCover,
+    imgFit: "contain",
+    category: CATEGORIES.POLITICS,
+  },
+  {
+    id: "supervisor-updates",
+    eyebrow: "Weekly briefing",
+    title: "What is my district supervisor up to?",
+    desc: "Votes, debates, and decisions that affect your neighborhood.",
+    img: supervisorCover,
+    imgFit: "contain",
+    category: CATEGORIES.POLITICS,
+  },
+  {
+    id: "about",
+    eyebrow: "The newsroom",
+    title: "Meet the people behind the Data Dump",
+    desc: "Four San Francisco residents reporting on the places and policies that interest us.",
+    img: aboutUsCover,
+    imgPosition: "50% 15%",
+    category: CATEGORIES.ALL,
+  },
+]
+
+const StoryMeta = ({ eyebrow }) => (
+  <div className="story-meta">
+    <span>{eyebrow}</span>
+    <span>Bay Area Data Dump</span>
+  </div>
+)
 
 const Home = () => {
-  const location = useLocation();
-  const [searchParams] = useSearchParams();
-  const activeCategory = searchParams.get("category") || CATEGORIES.ALL;
-
-  useEffect(() => {
-    ReactGA.send({ hitType: 'pageview', page: location.pathname });
-  }, [location]);
-
-  const posts = [
-    {
-      id: "how-board-works",
-      title: "How the Board of Supervisors Works",
-      desc: "Dive into how the board of supervisors functions in San Francisco",
-      img: "/img/city_hall_cover.jpg",
-      authors: [authors.mattie],
-      category: CATEGORIES.POLITICS
-    },
-    {
-      id: "monthly-roundup",
-      title: "Board of Supervisors Monthly Roundup",
-      desc: "A monthly digest of the most discussed and debated topics from the SF Board of Supervisors.",
-      img: supervisorCover,
-      imgFit: "contain",
-      authors: [authors.mattie],
-      category: CATEGORIES.POLITICS
-    },
-    {
-      id: "urban-forestry-history",
-      title: "The History of San Francisco's Urban Forest",
-      desc: "San Francisco’s urban forest has taken many different shapes over the past century. From sand dunes and sidewalks to a budding urban forest, this article follows the story of the City’s urban forest and its past, present, and future.",
-      img: treeArticleCover,
-      authors:[authors.destiny],
-      category: CATEGORIES.HISTORICAL
-    },
-    {
-      id: "bay-area-landfills",
-      title:
-        "An analysis and visualization of abandoned and illegal landfills across the Bay Area",
-      desc: "We researched and visualized all of the abandoned landfills across the bay area.",
-      img: landfillCover,
-      authors: [authors.mattie, authors.destiny, authors.nick, authors.maggie],
-      category: CATEGORIES.HISTORICAL
-    },
-    {
-      id: "rent-control-analysis",
-      title: "Rent control, taxes, and community uproar in San Francisco",
-      desc: "A timeline and history of rent control since the 1970s.",
-      img: rentControlCover,
-      authors: [authors.mattie, authors.destiny, authors.nick, authors.maggie],
-      category: CATEGORIES.HISTORICAL
-    },
-    {
-      id: "supervisor-updates",
-      title: "What is my district supervisor up to?",
-      desc: "Weekly recaps of SF Board of Supervisors meetings - votes, debates, and decisions that affect your neighborhood.",
-      img: supervisorCover,
-      imgFit: "contain",
-      authors: [authors.mattie],
-      category: CATEGORIES.POLITICS
-    },
-    {
-      id: "about",
-      title: "Learn more about our team!",
-      desc: "Curious to learn about the people who put this site together?",
-      img: aboutUsCover,
-      imgPosition: "50% 15%",
-      authors: [],
-      category: CATEGORIES.ALL
-    },
-  ];
-
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
+  const activeCategory = searchParams.get("category") || CATEGORIES.ALL
   const filteredPosts = activeCategory === CATEGORIES.ALL
     ? posts
-    : posts.filter(post => post.category === activeCategory);
+    : posts.filter((post) => post.category === activeCategory)
+  const lead = filteredPosts[0]
+  const rail = filteredPosts.slice(1, 4)
+  const moreStories = filteredPosts.slice(4)
+  const cityHallStories = posts.filter((post) =>
+    ["monthly-roundup", "supervisor-updates"].includes(post.id)
+  )
+
+  useEffect(() => {
+    ReactGA.send({ hitType: "pageview", page: location.pathname })
+  }, [location])
+
+  if (!lead) {
+    return (
+      <main className="home home-empty">
+        <p className="section-kicker">Field notes</p>
+        <h1>New reporting is on the way.</h1>
+        <p>We’re working on stories for this section. Check back soon.</p>
+        <Link className="editorial-button" to="/">Return to the dashboard</Link>
+      </main>
+    )
+  }
 
   return (
-    <div className="home">
-      <div className="section-header">
-        <Link to="/" className="logo-link">
-          <img src={Logo} alt="The Bay Area Data Dump" className="home-logo" />
-        </Link>
-        <h1 className="section-heading">The Bay Area Data Dump</h1>
-        <p className="section-subheading">The Bay Area Data Dump is a local news blog run by four San Francisco residents and enthusiasts. Come hang out with us while we write about anything and everything that we find interesting about the Bay Area, from abandoned landfills to scenic bus routes!</p>
-      </div>
-      <div className="posts">
-        {filteredPosts.length > 0 ? (
-          filteredPosts.map((post) => (
-            <div className="post" key={post.id}>
-              <Link className="link" to={`/post/${post.id}`}>
-                <div className="img" style={post.imgFit ? { background: '#e2eef3' } : undefined}>
-                  <img src={post.img} alt="" style={{ objectFit: post.imgFit, objectPosition: post.imgPosition }} />
-                </div>
-                <div className="content">
-                  <div className="title">{post.title}</div>
-                  <div className="description">{post.desc}</div>
-                </div>
-              </Link>
-            </div>
-          ))
-        ) : (
-          <div className="no-posts">
-            <p>We're hard at work here! Come back soon :)</p>
+    <main className="home">
+      <section className="lead-section" id="latest">
+        <Link className="lead-story" to={`/post/${lead.id}`}>
+          <div className="lead-image">
+            <img src={lead.img} alt="" />
+            <span className="image-label">Data deep dive</span>
+            <span className="image-credit">BADD / Staff</span>
           </div>
-        )}
-      </div>
-    </div>
-  );
-};
-export default Home;
+          <StoryMeta eyebrow={lead.eyebrow} />
+          <h1>{lead.title}</h1>
+          <p className="lead-dek">{lead.desc}</p>
+        </Link>
+
+        <aside className="story-rail" aria-label="Latest stories">
+          <div className="rail-heading">
+            <span>Latest stories</span>
+            <span>Bay Area</span>
+          </div>
+          {rail.map((post) => (
+            <Link className="rail-story" to={`/post/${post.id}`} key={post.id}>
+              <div>
+                <span className="rail-eyebrow">{post.eyebrow}</span>
+                <h2>{post.title}</h2>
+                <span className="read-time">5 min read · Data story</span>
+              </div>
+              <img
+                src={post.img}
+                alt=""
+                style={{ objectFit: post.imgFit || "cover", objectPosition: post.imgPosition }}
+              />
+            </Link>
+          ))}
+        </aside>
+      </section>
+
+      <section className="city-hall-section" id="city-hall">
+        <div className="section-intro">
+          <p className="section-kicker">Your recurring civic briefing</p>
+          <h2>City Hall, decoded.</h2>
+          <p>Follow the votes, people, and policy debates shaping San Francisco each week and month.</p>
+        </div>
+        <div className="city-hall-grid">
+          {cityHallStories.map((post, index) => (
+            <Link className="city-hall-card" to={`/post/${post.id}`} key={post.id}>
+              <span className="card-number">0{index + 1}</span>
+              <div>
+                <StoryMeta eyebrow={post.eyebrow} />
+                <h3>{post.title}</h3>
+                <p>{post.desc}</p>
+                <span className="text-link">Read the briefing <span aria-hidden="true">→</span></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {moreStories.length > 0 && (
+        <section className="more-section">
+          <div className="section-title-row">
+            <div>
+              <p className="section-kicker">From the newsroom</p>
+              <h2>More stories</h2>
+            </div>
+            <Link to="/post/about">Meet our team <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="more-grid">
+            {moreStories.map((post) => (
+              <Link className="more-card" to={`/post/${post.id}`} key={post.id}>
+                <img
+                  src={post.img}
+                  alt=""
+                  style={{ objectFit: post.imgFit || "cover", objectPosition: post.imgPosition }}
+                />
+                <StoryMeta eyebrow={post.eyebrow} />
+                <h3>{post.title}</h3>
+                <p>{post.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="newsletter-section" id="newsletter">
+        <div>
+          <p className="section-kicker">The Bay, in your inbox</p>
+          <h2>Join the Data Dump.</h2>
+        </div>
+        <div className="newsletter-copy">
+          <p>Get new investigations, visual stories, and City Hall updates from our independent newsroom.</p>
+          <a
+            className="newsletter-button"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfffPb045GrsatVJLg6jUN1nOprh2NlREhJgmIUfmxBFC_T_w/viewform?usp=dialog"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Sign up for the newsletter <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+export default Home
