@@ -3780,3 +3780,116 @@ $hbw-mobile: 770px;
     }
   }
 }
+
+// Inset newsletter card based on the supplied mint-and-blue reference.
+.app > .container > .home .newsletter-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 31%);
+  gap: 0;
+  width: min(100% - 72px, 1440px);
+  margin: 0 auto 96px;
+  padding: 0;
+  overflow: hidden;
+  background: #aaefd2;
+  border: 1px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  color: var(--ink);
+
+  .newsletter-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 310px;
+    padding: 52px clamp(36px, 7vw, 110px);
+    box-sizing: border-box;
+
+    .section-kicker {
+      color: #408f35;
+    }
+
+    h2 {
+      margin: 10px 0 14px;
+      font-size: clamp(48px, 5.5vw, 78px);
+    }
+
+    > p:last-of-type {
+      max-width: 650px;
+      margin: 0 0 28px;
+      color: #315846;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-style: normal;
+      line-height: 1.08;
+    }
+  }
+
+  .newsletter-button {
+    min-width: 245px;
+    background: #0787cc;
+    color: var(--white);
+  }
+
+  .newsletter-art {
+    position: relative;
+    min-height: 310px;
+    overflow: hidden;
+    background: #0787cc;
+  }
+
+  .newsletter-ring {
+    position: absolute;
+    top: 50%;
+    left: 58%;
+    border: 2px solid rgba(170, 239, 210, 0.78);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .newsletter-ring-one {
+    width: 100px;
+    height: 100px;
+  }
+
+  .newsletter-ring-two {
+    width: 180px;
+    height: 180px;
+  }
+
+  .newsletter-ring-three {
+    width: 270px;
+    height: 270px;
+  }
+
+  .newsletter-line {
+    position: absolute;
+    right: -10%;
+    bottom: 36px;
+    left: -10%;
+    height: 2px;
+    background: #aaefd2;
+    transform: rotate(-3deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .app > .container > .home .newsletter-section {
+    grid-template-columns: 1fr;
+    width: min(100% - 32px, 1440px);
+    margin-bottom: 64px;
+
+    .newsletter-message {
+      min-height: 0;
+      padding: 46px 28px;
+    }
+
+    .newsletter-art {
+      min-height: 120px;
+    }
+
+    .newsletter-ring {
+      top: 52%;
+      left: 72%;
+    }
+  }
+}

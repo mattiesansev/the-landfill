@@ -198,20 +198,24 @@ const Home = () => {
       )}
 
       <section className="newsletter-section" id="newsletter">
-        <div>
-          <p className="section-kicker">The Bay, in your inbox</p>
-          <h2>Join the Data Dump.</h2>
-        </div>
-        <div className="newsletter-copy">
-          <p>Get new investigations, visual stories, and City Hall updates from our independent newsroom.</p>
+        <div className="newsletter-message">
+          <p className="section-kicker">Stay in the loop</p>
+          <h2>Join the Data Dump!</h2>
+          <p>Be the first to hear about new articles and updates to the blog.</p>
           <a
             className="newsletter-button"
             href="https://docs.google.com/forms/d/e/1FAIpQLSfffPb045GrsatVJLg6jUN1nOprh2NlREhJgmIUfmxBFC_T_w/viewform?usp=dialog"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Sign up for the newsletter <span aria-hidden="true">→</span>
+            Join the newsletter <span aria-hidden="true">→</span>
           </a>
+        </div>
+        <div className="newsletter-art" aria-hidden="true">
+          <span className="newsletter-ring newsletter-ring-one" />
+          <span className="newsletter-ring newsletter-ring-two" />
+          <span className="newsletter-ring newsletter-ring-three" />
+          <span className="newsletter-line" />
         </div>
       </section>
     </main>
