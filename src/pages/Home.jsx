@@ -4,7 +4,7 @@ import rentControlCover from "/src/rent_control.jpeg"
 import supervisorCover from "/src/img/RepsMap.png"
 import { authors } from "../authors/authors";
 import landfillCover from "/src/header.jpg"
-import aboutUsCover from "../img/group_photo.jpg"
+import aboutUsCover from "../img/group.jpg"
 import ReactGA from 'react-ga4';
 import { useLocation } from 'react-router-dom';
 import Logo from "../img/logo_transparent.png"
@@ -29,6 +29,23 @@ const Home = () => {
   }, [location]);
 
   const posts = [
+    {
+      id: "how-board-works",
+      title: "How the Board of Supervisors Works",
+      desc: "Dive into how the board of supervisors functions in San Francisco",
+      img: "/img/city_hall_cover.jpg",
+      authors: [authors.mattie],
+      category: CATEGORIES.POLITICS
+    },
+    {
+      id: "monthly-roundup",
+      title: "Board of Supervisors Monthly Roundup",
+      desc: "A monthly digest of the most discussed and debated topics from the SF Board of Supervisors.",
+      img: supervisorCover,
+      imgFit: "contain",
+      authors: [authors.mattie],
+      category: CATEGORIES.POLITICS
+    },
     {
       id: "urban-forestry-history",
       title: "The History of San Francisco's Urban Forest",
@@ -68,6 +85,7 @@ const Home = () => {
       title: "Learn more about our team!",
       desc: "Curious to learn about the people who put this site together?",
       img: aboutUsCover,
+      imgPosition: "50% 15%",
       authors: [],
       category: CATEGORIES.ALL
     },
@@ -85,7 +103,7 @@ const Home = () => {
             <div className="post" key={post.id}>
               <Link className="link" to={`/post/${post.id}`}>
                 <div className="img" style={post.imgFit ? { background: '#e2eef3' } : undefined}>
-                  <img src={post.img} alt="" style={post.imgFit ? { objectFit: post.imgFit } : undefined} />
+                  <img src={post.img} alt="" style={{ objectFit: post.imgFit, objectPosition: post.imgPosition }} />
                 </div>
                 <div className="content">
                   <div className="title">{post.title}</div>
