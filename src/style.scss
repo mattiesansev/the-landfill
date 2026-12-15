@@ -3674,3 +3674,109 @@ $hbw-mobile: 770px;
   border-top: 1px solid var(--ink);
   backdrop-filter: none;
 }
+
+// Single-row publication header.
+.app > .container > .title_row {
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+  width: 100%;
+  min-height: 82px;
+  padding: 0 max(24px, calc((100vw - 1440px) / 2));
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--ink);
+  box-sizing: border-box;
+
+  .publication-title {
+    flex: 0 0 auto;
+    color: var(--ink);
+    font-family: "Droid Sans", sans-serif;
+    font-size: clamp(27px, 2.4vw, 38px);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .category-nav {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    gap: 28px;
+
+    a {
+      position: relative;
+      flex: 0 0 auto;
+      padding: 31px 0 27px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+
+      &::after {
+        position: absolute;
+        right: 0;
+        bottom: 20px;
+        left: 0;
+        height: 2px;
+        background: var(--lime);
+        content: "";
+        opacity: 0;
+        transform: scaleX(0);
+        transition: 160ms ease;
+      }
+
+      &:hover::after,
+      &.active::after {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .app > .container > .title_row {
+    gap: 28px;
+    min-height: 72px;
+    padding-right: 16px;
+    padding-left: 16px;
+
+    .publication-title {
+      font-size: 25px;
+    }
+
+    .category-nav {
+      justify-content: flex-start;
+      gap: 26px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      a {
+        padding-top: 27px;
+        padding-bottom: 23px;
+
+        &::after {
+          bottom: 16px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .app > .container > .title_row {
+    gap: 22px;
+
+    .publication-title {
+      font-size: 21px;
+    }
+  }
+}
