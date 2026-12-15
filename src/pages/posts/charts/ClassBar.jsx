@@ -1,4 +1,5 @@
 import * as d3 from "d3";
+import "d3-transition"; // side-effect import: adds selection.transition(); d3@7.9.2+ is sideEffects:false so the bundler would otherwise drop it
 import { React, useEffect, useState, useRef } from "react";
 const ClassBar = () => {
   const ref = useRef();
