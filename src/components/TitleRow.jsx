@@ -1,5 +1,6 @@
 import React from "react"
 import { Link, useSearchParams } from "react-router-dom"
+import Logo from "../img/logo_transparent.png"
 
 const CATEGORIES = {
   ALL: "all",
@@ -14,7 +15,10 @@ const TitleRow = () => {
 
   return (
     <header className="title_row">
-      <Link to="/" className="publication-title">Bay Area Data Dump</Link>
+      <Link to="/" className="publication-brand" aria-label="Bay Area Data Dump home">
+        <img src={Logo} alt="" className="publication-logo" />
+        <span className="publication-title">Bay Area Data Dump</span>
+      </Link>
       <nav className="category-nav" aria-label="Story sections">
         <Link className={activeCategory === CATEGORIES.ALL ? "active" : ""} to="/">The Dashboard</Link>
         <Link to="/post/affordable-housing-bonds">Housing</Link>

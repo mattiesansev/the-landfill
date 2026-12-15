@@ -1,10 +1,11 @@
 import React from "react"
 import { Link } from "react-router-dom"
+import Logo from "../img/logo_transparent.png"
 
 const Footer = () => (
   <footer>
     <Link to="/" className="footer-brand">
-      <span className="brand-mark">BADD</span>
+      <img src={Logo} alt="" className="footer-logo" />
       <span>Bay Area <strong>Data Dump</strong></span>
     </Link>
     <p>Independent reporting and data stories, made in San Francisco.</p>

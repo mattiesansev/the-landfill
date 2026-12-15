@@ -3687,6 +3687,21 @@ $hbw-mobile: 770px;
   border-bottom: 1px solid var(--ink);
   box-sizing: border-box;
 
+  .publication-brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 13px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .publication-logo {
+    width: 58px;
+    height: 44px;
+    object-fit: contain;
+  }
+
   .publication-title {
     flex: 0 0 auto;
     color: var(--ink);
@@ -3749,6 +3764,11 @@ $hbw-mobile: 770px;
       font-size: 25px;
     }
 
+    .publication-logo {
+      width: 50px;
+      height: 38px;
+    }
+
     .category-nav {
       justify-content: flex-start;
       gap: 26px;
@@ -3778,6 +3798,19 @@ $hbw-mobile: 770px;
     .publication-title {
       font-size: 21px;
     }
+
+    .publication-logo {
+      width: 44px;
+      height: 34px;
+    }
+  }
+}
+
+.app > .container > footer {
+  .footer-logo {
+    width: 54px;
+    height: 42px;
+    object-fit: contain;
   }
 }
 
