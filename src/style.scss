@@ -1417,7 +1417,6 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 500ms ease;
       }
 
       .image-label,
@@ -1442,10 +1441,6 @@
         bottom: 10px;
         color: var(--white);
       }
-    }
-
-    .lead-story:hover .lead-image img {
-      transform: scale(1.015);
     }
 
     .story-meta {
