@@ -56,9 +56,9 @@ const MonthCalendar = ({ data, yearMonth }) => {
       </p> */}
 
       <div className="main-story-format">
-        <img src="/img/beya.jpg" alt="Main story" />
-        <h1>{data?.mainStoryTitle || "Beya's Back"}</h1>
-        <h3>{data?.mainStorySubtitle || "This is Beya's area, and we're just living in it."}</h3>
+        <img src={data?.mainStoryImage} alt="Main story" />
+        <h1>{data?.mainStoryTitle || ""}</h1>
+        <h3>{data?.mainStorySubtitle || ""}</h3>
       </div>
 
       {data?.isles && data.isles.length > 0 && (
