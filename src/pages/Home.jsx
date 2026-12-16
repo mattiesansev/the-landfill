@@ -90,7 +90,8 @@ const Home = () => {
   const location = useLocation()
   const [searchParams] = useSearchParams()
   const activeCategory = searchParams.get("category") || CATEGORIES.ALL
-  const filteredPosts = activeCategory === CATEGORIES.ALL
+  const isHomePage = activeCategory === CATEGORIES.ALL
+  const filteredPosts = isHomePage
     ? posts
     : posts.filter((post) => post.category === activeCategory)
   const lead = filteredPosts[0]
@@ -149,26 +150,28 @@ const Home = () => {
         </aside>
       </section>
 
-      <section className="city-hall-section" id="city-hall">
-        <div className="section-intro">
-          <p className="section-kicker">Your recurring civic briefing</p>
-          <h2>City Hall, decoded.</h2>
-          <p>Follow the votes, people, and policy debates shaping San Francisco each week and month.</p>
-        </div>
-        <div className="city-hall-grid">
-          {cityHallStories.map((post, index) => (
-            <Link className="city-hall-card" to={`/post/${post.id}`} key={post.id}>
-              <span className="card-number">0{index + 1}</span>
-              <div>
-                <StoryMeta eyebrow={post.eyebrow} />
-                <h3>{post.title}</h3>
-                <p>{post.desc}</p>
-                <span className="text-link">Read the briefing <span aria-hidden="true">→</span></span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {isHomePage && (
+        <section className="city-hall-section" id="city-hall">
+          <div className="section-intro">
+            <p className="section-kicker">Your recurring civic briefing</p>
+            <h2>City Hall, decoded.</h2>
+            <p>Follow the votes, people, and policy debates shaping San Francisco each week and month.</p>
+          </div>
+          <div className="city-hall-grid">
+            {cityHallStories.map((post, index) => (
+              <Link className="city-hall-card" to={`/post/${post.id}`} key={post.id}>
+                <span className="card-number">0{index + 1}</span>
+                <div>
+                  <StoryMeta eyebrow={post.eyebrow} />
+                  <h3>{post.title}</h3>
+                  <p>{post.desc}</p>
+                  <span className="text-link">Read the briefing <span aria-hidden="true">→</span></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {moreStories.length > 0 && (
         <section className="more-section">
@@ -195,21 +198,23 @@ const Home = () => {
         </section>
       )}
 
-      <section className="newsletter-section" id="newsletter">
-        <div className="newsletter-message">
-          <h2>Join the Data Dump!</h2>
-          <p>Be the first to hear about new articles and updates to the blog.</p>
-          <a
-            className="newsletter-button"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSfffPb045GrsatVJLg6jUN1nOprh2NlREhJgmIUfmxBFC_T_w/viewform?usp=dialog"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Join the newsletter <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <img className="newsletter-logo" src={Logo} alt="" />
-      </section>
+      {isHomePage && (
+        <section className="newsletter-section" id="newsletter">
+          <div className="newsletter-message">
+            <h2>Join the Data Dump!</h2>
+            <p>Be the first to hear about new articles and updates to the blog.</p>
+            <a
+              className="newsletter-button"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfffPb045GrsatVJLg6jUN1nOprh2NlREhJgmIUfmxBFC_T_w/viewform?usp=dialog"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join the newsletter <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <img className="newsletter-logo" src={Logo} alt="" />
+        </section>
+      )}
     </main>
   )
 }
