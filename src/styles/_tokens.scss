@@ -17,10 +17,9 @@
   --mint-text: #315846;
   --button-blue: #0787cc;
 
-  --font-display: "Roboto Condensed", "Arial Narrow", sans-serif;
-  --font-serif: "Cormorant", Georgia, serif;
-  --font-serif-italic: "Cormorant Garamond", Georgia, serif;
-  --font-wordmark: "Droid Sans", sans-serif;
+  // Droid Sans comes in 400 and 700 only; Cactus Classical Serif in 400 only (no italic).
+  --font-sans: "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Cactus Classical Serif", Georgia, serif;
 
   --page-max: 1440px;
 }

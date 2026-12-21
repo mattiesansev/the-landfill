@@ -20,7 +20,7 @@ $phone: 620px;
   background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid var(--ink);
   backdrop-filter: blur(10px);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
 
   .publication-brand {
     display: flex;
@@ -38,10 +38,10 @@ $phone: 620px;
   }
 
   .publication-title {
-    font-family: var(--font-wordmark);
+    font-family: var(--font-sans);
     font-size: clamp(27px, 2.4vw, 38px);
     font-weight: 400;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.02em;
     line-height: 1;
     white-space: nowrap;
   }
@@ -147,7 +147,7 @@ $phone: 620px;
   background: var(--white);
   border-top: 1px solid var(--ink);
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
 
   .footer-brand {
     display: flex;

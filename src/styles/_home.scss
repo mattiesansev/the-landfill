@@ -33,7 +33,7 @@ $phone: 620px;
   padding: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
 
   a {
     color: inherit;
@@ -53,8 +53,8 @@ $phone: 620px;
     margin: 10px 0 18px;
     font-size: clamp(48px, 5vw, 80px);
     font-weight: 600;
-    letter-spacing: -0.055em;
-    line-height: 0.9;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 
   .section-kicker {
@@ -106,8 +106,8 @@ $phone: 620px;
       margin: 0;
       font-size: clamp(44px, 4.5vw, 74px);
       font-weight: 600;
-      letter-spacing: -0.055em;
-      line-height: 0.94;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
 
       @media (max-width: $phone) {
         font-size: 40px;
@@ -144,7 +144,7 @@ $phone: 620px;
     font-family: var(--font-serif);
     font-size: clamp(23px, 2.3vw, 36px);
     font-weight: 400;
-    line-height: 1.02;
+    line-height: 1.25;
   }
 
   .story-rail {
@@ -176,8 +176,8 @@ $phone: 620px;
       margin: 10px 0 18px;
       font-size: clamp(22px, 2vw, 31px);
       font-weight: 600;
-      letter-spacing: -0.035em;
-      line-height: 0.98;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
 
     img {
@@ -230,10 +230,9 @@ $phone: 620px;
   .section-intro > p:last-child {
     max-width: 360px;
     color: var(--muted-strong);
-    font-family: var(--font-serif-italic);
-    font-size: 25px;
-    font-style: italic;
-    line-height: 1.05;
+    font-family: var(--font-serif);
+    font-size: 23px;
+    line-height: 1.3;
   }
 
   .city-hall-grid {
@@ -248,17 +247,16 @@ $phone: 620px;
     border-bottom: 1px solid #86917e;
 
     .card-number {
-      font-family: var(--font-serif-italic);
+      font-family: var(--font-serif);
       font-size: 42px;
-      font-style: italic;
     }
 
     h3 {
       margin: 0 0 9px;
       font-size: clamp(28px, 2.8vw, 42px);
       font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 0.95;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
     }
 
     p {
@@ -342,8 +340,8 @@ $phone: 620px;
       margin: 0 0 10px;
       font-size: clamp(27px, 2.5vw, 40px);
       font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 0.96;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
     }
 
     > p {
@@ -395,9 +393,9 @@ $phone: 620px;
       max-width: 650px;
       margin: 0 0 28px;
       color: var(--mint-text);
-      font-family: var(--font-serif-italic);
-      font-size: clamp(22px, 2.2vw, 30px);
-      line-height: 1.08;
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2vw, 28px);
+      line-height: 1.3;
     }
 
     @media (max-width: $newsletter-stack) {
