@@ -8,7 +8,7 @@ const Footer = () => (
       <img src={Logo} alt="" className="footer-logo" />
       <span>Bay Area <strong>Data Dump</strong></span>
     </Link>
-    <p>Independent reporting and data stories, made in San Francisco.</p>
+    <p>Made with love in San Francisco</p>
     <div className="footer-links">
       <Link to="/post/about">About</Link>
       <Link to="/post/contact">Contact</Link>
