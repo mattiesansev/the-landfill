@@ -6,7 +6,7 @@
 .app {
   justify-content: center;
   margin: calc(50% - 50vw);
-  font-family: "Quattrocento Sans", sans-serif;
+  font-family: var(--font-sans);
   background: #ffffff;
   min-height: 100vh;
   color: #2d3748;
@@ -426,7 +426,7 @@
 
           .view-toggle-btn {
             font-size: 15px;
-            font-family: "Outfit", sans-serif;
+            font-family: var(--font-sans);
             font-weight: 600;
             color: #5a8ab8;
             padding: 12px 28px;
@@ -478,7 +478,7 @@
             }
 
             .week-date {
-              font-family: "Outfit", sans-serif;
+              font-family: var(--font-sans);
               font-size: 20px;
               font-weight: 600;
               color: #1a1a1a;
@@ -884,7 +884,7 @@
   display: inline-block;
   margin-bottom: 20px;
   padding: 8px 16px;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
   color: #5a8ab8;
@@ -913,7 +913,7 @@
     margin-bottom: 12px;
 
     .vote-action {
-      font-family: "Outfit", sans-serif;
+      font-family: var(--font-sans);
       font-weight: 600;
       font-size: 12px;
       text-transform: uppercase;
@@ -949,7 +949,7 @@
     display: flex;
     gap: 20px;
     margin-top: 16px;
-    font-family: "Outfit", sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
 
     .ayes {
@@ -1100,7 +1100,7 @@
     flex: 1;
 
     .supervisor-card-name {
-      font-family: "Outfit", sans-serif;
+      font-family: var(--font-sans);
       font-size: 18px;
       font-weight: 600;
       color: #1a1a1a;
@@ -1108,7 +1108,7 @@
     }
 
     .supervisor-card-district {
-      font-family: "Outfit", sans-serif;
+      font-family: var(--font-sans);
       font-size: 14px;
       color: #5a8ab8;
       margin-bottom: 8px;
@@ -1117,7 +1117,7 @@
     .supervisor-card-stats {
       display: flex;
       gap: 12px;
-      font-family: "Outfit", sans-serif;
+      font-family: var(--font-sans);
       font-size: 13px;
 
       .stat-ayes {
@@ -1169,7 +1169,7 @@
 
     .supervisor-detail-info {
       h2 {
-        font-family: "Outfit", sans-serif;
+        font-family: var(--font-sans);
         font-size: 32px;
         font-weight: 600;
         color: #1a1a1a;
@@ -1181,7 +1181,7 @@
       }
 
       p {
-        font-family: "Outfit", sans-serif;
+        font-family: var(--font-sans);
         font-size: 18px;
         color: #5a8ab8;
         margin: 0;
@@ -1199,7 +1199,7 @@
     position: absolute;
     left: 10%;
     top: -10px;
-    font-family: "Outfit", sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 700;
     padding: 4px 12px;
@@ -1230,7 +1230,7 @@
     position: absolute;
     right: 10%;
     top: -10px;
-    font-family: "Outfit", sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
     padding: 4px 12px;
@@ -1744,6 +1744,7 @@ $hbw-mobile: 770px;
     }
 
     .year-view-subtitle {
+      font-family: var(--font-serif);
       font-size: 0.9rem;
       color: #718096;
       margin: 0 0 48px;
@@ -1804,6 +1805,7 @@ $hbw-mobile: 770px;
       }
 
       .roundup-page-subtitle {
+        font-family: var(--font-serif);
         font-size: 1rem;
         color: #718096;
         margin: 0;
@@ -2328,7 +2330,7 @@ $hbw-mobile: 770px;
   padding: 32px 16px 48px;
 
   .ahb-page-title {
-    font-family: "Outfit", sans-serif;
+    font-family: var(--font-sans);
     font-size: 40px;
     line-height: 1.15;
     color: #1a1a1a;
@@ -2340,6 +2342,7 @@ $hbw-mobile: 770px;
   }
 
   .ahb-page-dek {
+    font-family: var(--font-serif);
     font-size: 18px;
     line-height: 1.5;
     color: #2d3748;
@@ -2353,7 +2356,7 @@ $hbw-mobile: 770px;
     margin-bottom: 12px;
 
     button {
-      font-family: "Outfit", sans-serif;
+      font-family: var(--font-sans);
       font-size: 13px;
       padding: 6px 12px;
       border: 1px solid #c9c9c9;
@@ -2480,7 +2483,7 @@ $hbw-mobile: 770px;
   border: none;
   box-shadow: none;
   padding: 0;
-  font-family: "Quattrocento Sans", sans-serif;
+  font-family: var(--font-sans);
   font-style: italic;
   font-size: 11px;
   font-weight: 700;

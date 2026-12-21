@@ -6,6 +6,12 @@ $phone: 620px;
   width: 100%;
 }
 
+// Browsers don't let form controls inherit the page font by default.
+// :where() keeps this at zero specificity so any component style still wins.
+:where(.app) :where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
 .app .title_row {
   position: sticky;
   top: 0;
