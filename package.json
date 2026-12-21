@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "webpack-dev-server --mode development",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -24,16 +23,12 @@
   "devDependencies": {
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
-    "@vitejs/plugin-react": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
     "d3": "^7.9.0",
     "d3-transition": "^3.0.1",
     "leaflet": "^1.9.4",
     "prettier": "^3.3.3",
     "react-leaflet": "^4.2.1",
-    "react-scrollama": "^2.4.0",
-    "vite": "~6.4.6",
-    "webpack": "^5.96.1",
-    "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^5.1.0"
+    "vite": "~6.4.6"
   }
 }
