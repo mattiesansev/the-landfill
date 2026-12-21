@@ -308,6 +308,10 @@
             padding: 10px 4px;
           }
         }
+        // Article prose is set in the serif; vote cards stay sans.
+        p:not(.vote-description) {
+          font-family: var(--font-serif);
+        }
         p {
           font-size: 20px;
           line-height: 30px;
@@ -1292,6 +1296,7 @@ $hbw-mobile: 770px;
   }
 
   .hbw-body {
+    font-family: var(--font-serif);
     font-size: 20px;
     line-height: 30px;
     color: #2d3748;
