@@ -24,7 +24,6 @@ const TitleRow = () => {
       <div className="container">
         <Link to="/" className="nav-logo">
           <img src={Logo} alt="The Bay Area Data Dump" />
-          <span className="nav-title">Bay Area Data Dump</span>
         </Link>
 
         {!isArticlePage && (

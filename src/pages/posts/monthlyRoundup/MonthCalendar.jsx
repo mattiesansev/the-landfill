@@ -2,6 +2,22 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import IsleModal from "./IsleModal";
 
+const ARTICLE_ROUTES = {
+  "opengov-permitting-contract": "/post/opengov-permitting-contract",
+  "affordable-housing-go-bonds": "/post/affordable-housing-go-bonds",
+  "drug-court-investigation": "/post/drug-court-investigation",
+  "commission-streamlining": "/post/commission-streamlining",
+  "financial-incentives-housing": "/post/financial-incentives-housing",
+  "sf-zoo-loan": "/post/sf-zoo-loan",
+  "affordable-housing-hearing": "/post/affordable-housing-hearing",
+  "expanding-housing-trust-fund": "/post/expanding-housing-trust-fund",
+  "sf-pretrial-services": "/post/sf-pretrial-services",
+  "public-bank-ballot-measure": "/post/public-bank-ballot-measure",
+  "housing-first-psh-reform": "/post/housing-first-psh-reform",
+  "inclusionary-housing-fee-cuts": "/post/inclusionary-housing-fee-cuts",
+  "landmark-designation-update-july": "/post/landmark-designation-update-july",
+};
+
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -68,7 +84,11 @@ const MonthCalendar = ({ data, yearMonth }) => {
               key={isle.id}
               type="button"
               className={`isle-sticky-note isle-sticky-note--${(i % 4) + 1}`}
-              onClick={() => setSelectedIsle(isle)}
+              onClick={() => {
+                const articleRoute = ARTICLE_ROUTES[isle.id];
+                if (articleRoute) navigate(articleRoute);
+                else setSelectedIsle(isle);
+              }}
             >
               <span className="isle-sticky-title">{isle.title}</span>
               {isle.stats && isle.stats.map((stat, j) => (

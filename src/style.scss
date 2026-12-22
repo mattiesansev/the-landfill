@@ -41,22 +41,11 @@
           color: #2d3748;
           text-decoration: none;
           flex-shrink: 0;
-          .nav-title {
-            font-family: "Outfit", sans-serif;
-            font-size: 2rem;
-            font-weight: 600;
-            white-space: nowrap;
-          }
           img {
             height: 40px;
             width: auto;
             @media (max-width: 768px) {
               height: 35px;
-            }
-          }
-          @media (max-width: 768px) {
-            .nav-title {
-              font-size: 1rem;
             }
           }
         }
