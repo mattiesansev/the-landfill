@@ -240,15 +240,15 @@ $phone: 620px;
   }
 
   .city-hall-card {
-    display: grid;
-    grid-template-columns: 76px 1fr;
-    gap: 24px;
+    display: block;
     padding: 34px 0;
     border-bottom: 1px solid #86917e;
 
-    .card-number {
-      font-family: var(--font-serif);
-      font-size: 42px;
+    &:hover h3 {
+      text-decoration: underline;
+      text-decoration-color: var(--lime);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
     }
 
     h3 {
@@ -261,22 +261,11 @@ $phone: 620px;
 
     p {
       max-width: 620px;
-      margin: 0 0 16px;
+      margin: 0;
       color: var(--muted-strong);
       font-size: 16px;
       line-height: 1.35;
     }
-
-    @media (max-width: $phone) {
-      grid-template-columns: 44px 1fr;
-      gap: 14px;
-    }
-  }
-
-  .text-link {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
   }
 
   // More stories grid

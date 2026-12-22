@@ -125,20 +125,14 @@ const Home = () => {
       {cityHall.length > 0 && (
         <section className="city-hall-section" id="city-hall">
           <div className="section-intro">
-            <p className="section-kicker">Your recurring civic briefing</p>
             <h2>City Hall, decoded.</h2>
             <p>Follow the votes, people, and policy debates shaping San Francisco each week and month.</p>
           </div>
           <div className="city-hall-grid">
-            {cityHall.map((article, index) => (
+            {cityHall.map((article) => (
               <Link className="city-hall-card" to={postPath(article)} key={article.slug}>
-                <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <StoryMeta article={article} />
-                  <h3>{article.title}</h3>
-                  <p>{article.desc}</p>
-                  <span className="text-link">Read the briefing <span aria-hidden="true">→</span></span>
-                </div>
+                <h3>{article.title}</h3>
+                <p>{article.desc}</p>
               </Link>
             ))}
           </div>
