@@ -90,6 +90,41 @@ $phone: 620px;
     }
   }
 
+  // Hamburger button, only shown on tablet/phone.
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0 10px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .menu-toggle-bar {
+    display: block;
+    height: 2px;
+    background: var(--ink);
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+
+  // Bars turn into an X while the menu is open.
+  &.menu-open .menu-toggle-bar {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
   @media (max-width: $tablet) {
     gap: 28px;
     min-height: 72px;
@@ -104,23 +139,57 @@ $phone: 620px;
       height: 38px;
     }
 
-    .category-nav {
-      justify-content: flex-start;
-      gap: 26px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    // The nav collapses behind the menu button and drops down below the header.
+    .menu-toggle {
+      display: flex;
+    }
 
-      &::-webkit-scrollbar {
-        display: none;
-      }
+    .category-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 4px 16px 12px;
+      background: var(--white);
+      border-bottom: 1px solid var(--ink);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
 
       a {
-        padding: 27px 0 23px;
+        padding: 16px 0;
+        font-size: 16px;
+        border-bottom: 1px solid var(--rule);
 
+        &:last-child {
+          border-bottom: 0;
+        }
+
+        // A lime bar at the left marks the current section instead of the underline.
         &::after {
-          bottom: 16px;
+          top: 14px;
+          right: auto;
+          bottom: 14px;
+          left: -16px;
+          width: 4px;
+          height: auto;
+          transform: none;
+        }
+
+        &:hover::after {
+          opacity: 0;
+        }
+
+        &.active::after {
+          opacity: 1;
         }
       }
+    }
+
+    &.menu-open .category-nav {
+      display: flex;
     }
   }
 
