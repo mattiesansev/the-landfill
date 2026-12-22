@@ -2071,9 +2071,9 @@ $hbw-mobile: 770px;
 // ─── MONTHLY ROUNDUP ──────────────────────────────────────────────────────────
 
 .monthly-roundup {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 48px 32px 10px;
+  padding: 48px 32px 80px;
 
   // ── Shared back link ──────────────────────────────────────────────────────
 
@@ -2172,30 +2172,9 @@ $hbw-mobile: 770px;
   // ── Month Calendar ────────────────────────────────────────────────────────
 
   .month-calendar {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 16px;
-
-    // Full-width header, stats, and intro
-    > .roundup-page-header,
-    > .roundup-stat-cards,
-    > .roundup-isles-intro {
-      grid-column: 1 / -1;
-    }
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-
-      > .main-story-format,
-      > .isle-sticky-board {
-        grid-column: 1;
-      }
-    }
-
     .roundup-page-header {
-      text-align: left;
-      margin-bottom: 10px;
-      position: relative;
+      text-align: center;
+      margin-bottom: 36px;
 
       .roundup-page-title {
         font-size: 3rem;
@@ -2212,18 +2191,14 @@ $hbw-mobile: 770px;
       }
 
       .roundup-authors {
-        position: absolute;
-        left: -220px;
-        top: 80px;
         display: flex;
-        flex-direction: column;
-        justify-content: left;
-        gap: 16px;
-        margin-top: 0;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
 
         .user {
           display: flex;
-          align-items: left;
+          align-items: center;
           gap: 10px;
           font-size: 14px;
           padding: 5px;
@@ -2237,7 +2212,6 @@ $hbw-mobile: 770px;
 
           span {
             font-weight: bold;
-          
           }
         }
       }
@@ -2296,51 +2270,15 @@ $hbw-mobile: 770px;
       margin-right: auto;
     }
 
-    // ── Main story format ────────────────────────────────────────────────────
-
-    .main-story-format {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-
-      img {
-        width: 90%;
-        height: auto;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        margin-bottom: 12px;
-      }
-
-      h1 {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #2d3748;
-        margin: 0;
-        line-height: 1.3;
-        letter-spacing: -0.01em;
-      }
-      h3 {
-        font-size: 1.25rem;
-        font-weight: 500;
-        color: #4a5568;
-        margin: 0;
-        line-height: 1.4;
-      }
-    }
-
     // ── Isle sticky notes ──────────────────────────────────────────────────
-    
+
     .isle-sticky-board {
       display: grid;
-      grid-template-columns: repeat(1, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 28px;
-      width: 100%;
-      margin-left: auto;
-      margin-right: 0;
 
       @media (max-width: 600px) {
         grid-template-columns: 1fr;
-        width: 100%;
-        margin-left: 0;
       }
     }
 
@@ -2348,10 +2286,8 @@ $hbw-mobile: 770px;
       background: #fefce8;
       border: none;
       cursor: pointer;
-      color: inherit;
       padding: 20px 22px 28px;
       text-align: left;
-      text-decoration: none;
       box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.16);
       display: flex;
       flex-direction: column;
