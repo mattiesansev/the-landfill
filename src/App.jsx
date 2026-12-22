@@ -13,6 +13,19 @@ import UrbanForestryHistory from "./pages/posts/UrbanForestryHistory"
 import MonthlyRoundup from "./pages/posts/MonthlyRoundup"
 import HowBoardWorks from "./pages/posts/HowBoardWorks"
 import AffordableHousingBonds from "./pages/posts/AffordableHousingBonds"
+import SeptemberPermittingContract from "./pages/posts/SeptemberPermittingContract"
+import SeptemberAffordableHousing from "./pages/posts/SeptemberAffordableHousing"
+import MayDrugCourtInvestigation from "./pages/posts/monthlyRoundup/MayDrugCourtInvestigation"
+import MayCommissionStreamlining from "./pages/posts/monthlyRoundup/MayCommissionStreamlining"
+import MayFinancialIncentivesHousing from "./pages/posts/monthlyRoundup/MayFinancialIncentivesHousing"
+import MaySfZooLoan from "./pages/posts/monthlyRoundup/MaySfZooLoan"
+import JuneAffordableHousingHearing from "./pages/posts/monthlyRoundup/JuneAffordableHousingHearing"
+import JuneHousingTrustFund from "./pages/posts/monthlyRoundup/JuneHousingTrustFund"
+import JunePretrialServices from "./pages/posts/monthlyRoundup/JunePretrialServices"
+import JulyPublicBankBallotMeasure from "./pages/posts/monthlyRoundup/JulyPublicBankBallotMeasure"
+import JulyHousingFirstReform from "./pages/posts/monthlyRoundup/JulyHousingFirstReform"
+import JulyInclusionaryHousingFeeCuts from "./pages/posts/monthlyRoundup/JulyInclusionaryHousingFeeCuts"
+import JulyLandmarkDesignationUpdate from "./pages/posts/monthlyRoundup/JulyLandmarkDesignationUpdate"
 
 const Layout = () => {
   return (
@@ -69,12 +82,64 @@ const router = createBrowserRouter([
         element: <MonthlyRoundup />
       },
       {
+        path: "/post/drug-court-investigation",
+        element: <MayDrugCourtInvestigation />
+      },
+      {
+        path: "/post/commission-streamlining",
+        element: <MayCommissionStreamlining />
+      },
+      {
+        path: "/post/financial-incentives-housing",
+        element: <MayFinancialIncentivesHousing />
+      },
+      {
+        path: "/post/sf-zoo-loan",
+        element: <MaySfZooLoan />
+      },
+      {
+        path: "/post/affordable-housing-hearing",
+        element: <JuneAffordableHousingHearing />
+      },
+      {
+        path: "/post/expanding-housing-trust-fund",
+        element: <JuneHousingTrustFund />
+      },
+      {
+        path: "/post/sf-pretrial-services",
+        element: <JunePretrialServices />
+      },
+      {
+        path: "/post/public-bank-ballot-measure",
+        element: <JulyPublicBankBallotMeasure />
+      },
+      {
+        path: "/post/housing-first-psh-reform",
+        element: <JulyHousingFirstReform />
+      },
+      {
+        path: "/post/inclusionary-housing-fee-cuts",
+        element: <JulyInclusionaryHousingFeeCuts />
+      },
+      {
+        path: "/post/landmark-designation-update-july",
+        element: <JulyLandmarkDesignationUpdate />
+      },
+      {
         path: "/post/how-board-works",
         element: <HowBoardWorks />
       },
       {
         path: "/post/affordable-housing-bonds",
         element: <AffordableHousingBonds />
+      },
+      {
+        path: "/post/opengov-permitting-contract",
+        element: <SeptemberPermittingContract />
+      },
+      {
+        path: "/post/affordable-housing-go-bonds",
+        element: <SeptemberAffordableHousing />
       },
     ],
   },

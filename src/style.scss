@@ -37,6 +37,9 @@
         .nav-logo {
           display: flex;
           align-items: center;
+          gap: 10px;
+          color: #2d3748;
+          text-decoration: none;
           flex-shrink: 0;
           img {
             height: 40px;

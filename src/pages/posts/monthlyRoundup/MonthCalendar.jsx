@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import IsleModal from "./IsleModal";
 import { authors as authorData } from "../../../authors/authors";
@@ -11,7 +11,7 @@ const MONTH_NAMES = [
 
 const MonthCalendar = ({ data, yearMonth }) => {
   const navigate = useNavigate();
-  const [activeIsle, setActiveIsle] = useState(null);
+  const [selectedIsle, setSelectedIsle] = useState(null);
 
   const [yearStr, monthStr] = yearMonth.split("-");
   const year = parseInt(yearStr, 10);
@@ -62,8 +62,9 @@ const MonthCalendar = ({ data, yearMonth }) => {
           {data.isles.map((isle, i) => (
             <button
               key={isle.id}
+              type="button"
               className={`isle-sticky-note isle-sticky-note--${(i % 4) + 1}`}
-              onClick={() => setActiveIsle(isle)}
+              onClick={() => setSelectedIsle(isle)}
             >
               <span className="isle-sticky-title">{isle.title}</span>
               {isle.stats && isle.stats.map((stat, j) => (
@@ -77,7 +78,7 @@ const MonthCalendar = ({ data, yearMonth }) => {
         </div>
       )}
 
-      <IsleModal isle={activeIsle} onClose={() => setActiveIsle(null)} />
+      <IsleModal isle={selectedIsle} onClose={() => setSelectedIsle(null)} />
     </div>
   );
 };

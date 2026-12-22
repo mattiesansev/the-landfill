@@ -2,6 +2,7 @@
   "month": "2026-06",
   "display_month": "June 2026",
   "authors": ["destiny"],
+  "mainStoryImage": "/img/roundups/sf_pretrial_sf_chronicle.jpg",
   "headline_stats": [
     { "value": "25", "label": "Meetings" },
     { "value": "276", "label": "Items" }

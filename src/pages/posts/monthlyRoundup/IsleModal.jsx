@@ -1,30 +1,10 @@
 import React, { useEffect, lazy, Suspense } from "react";
+import renderInlineLinks from "./renderInlineLinks";
 
 const LandmarkMap = lazy(() => import("./LandmarkMap"));
 const LandmarkMapJuly2026 = lazy(() => import("./LandmarkMapJuly2026"));
 const HousingTrustFundMap = lazy(() => import("./HousingTrustFundMap"));
 const AffordableHousingBondMap = lazy(() => import("./AffordableHousingBondMap"));
-
-function renderInlineLinks(text) {
-  const tokenRegex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
-  if (!tokenRegex.test(text)) return text;
-  tokenRegex.lastIndex = 0;
-  const parts = [];
-  let lastIndex = 0;
-  let match;
-  let i = 0;
-  while ((match = tokenRegex.exec(text)) !== null) {
-    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
-    if (match[3] !== undefined) {
-      parts.push(<strong key={i++}>{match[3]}</strong>);
-    } else {
-      parts.push(<a key={i++} href={match[2]} target="_blank" rel="noopener noreferrer">{match[1]}</a>);
-    }
-    lastIndex = match.index + match[0].length;
-  }
-  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
-  return parts;
-}
 
 const IsleModal = ({ isle, onClose }) => {
   useEffect(() => {
