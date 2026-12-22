@@ -7,10 +7,7 @@ const JulyInclusionaryHousingFeeCuts = () => (
     title="S.F. Board of Supervisors slash affordable housing requirements"
     postDate="July 21, 2026"
     authors={[authors.destiny, authors.mattie]}
-    stats={[
-      { value: "9-2", label: "Vote to cut inclusionary housing requirements" },
-      { value: "15% → 5%", label: "New flat inclusionary rate" },
-    ]}
+    subtitle="The Board of Supervisors voted to reduce affordable housing requirements and fees across San Francisco, citing financial feasibility concerns."
   >
     <div className="subtitle">A Flat 5% Inclusionary Rate</div>
     <p>

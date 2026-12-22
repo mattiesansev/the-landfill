@@ -1,6 +1,7 @@
 import React from "react"
 import { Link } from "react-router-dom"
 import AuthorFooter from "../../components/AuthorFooter";
+import ShareButton from "../../components/ShareButton";
 import { authors } from "../../authors/authors";
 
 const UrbanForestryHistory = () => {
@@ -11,11 +12,16 @@ const UrbanForestryHistory = () => {
                 <div className="title">
                     The History of San Francisco’s Urban Forest
                 </div>
-                <AuthorFooter
-                    authorImageUrl={authors["destiny"]["photo"]}
-                    postDate="March 23, 2026"
-                    authorName={authors["destiny"]["name"]}
-                />                
+                <div className="article-byline">
+                    <div className="article-authors">
+                        <AuthorFooter
+                            authorImageUrl={authors["destiny"]["photo"]}
+                            postDate="March 23, 2026"
+                            authorName={authors["destiny"]["name"]}
+                        />
+                    </div>
+                    <ShareButton />
+                </div>
 
                 <figure className="image-container">
                     <img src="/img/tree_article/cover_tree_article.png" alt="SFPL trees make good neighbors" />

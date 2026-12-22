@@ -1,5 +1,6 @@
 import { React, useEffect, useState, useRef, useCallback } from "react";
 import AuthorFooter from "../../components/AuthorFooter";
+import ShareButton from "../../components/ShareButton";
 import { authors } from "../../authors/authors";
 import {
   MapContainer,
@@ -116,26 +117,31 @@ const unclassifiedLabel = `${unclassifiedLabelStr} ${unclassifiedColorSquare}`;
           Infrastructure across the Bay Area was built on top of landfills. What
           does that mean for you?
         </div>
-        <AuthorFooter
-          authorImageUrl={authors["mattie"]["photo"]}
-          postDate="July 15, 2024"
-          authorName={authors["mattie"]["name"]}
-        />
-        <AuthorFooter
-          authorImageUrl={authors["destiny"]["photo"]}
-          postDate="July 15, 2024"
-          authorName={authors["destiny"]["name"]}
-        />
-        <AuthorFooter
-          authorImageUrl={authors["nick"]["photo"]}
-          postDate="July 15, 2024"
-          authorName={authors["nick"]["name"]}
-        />
-        <AuthorFooter
-          authorImageUrl={authors["maggie"]["photo"]}
-          postDate="July 15, 2024"
-          authorName={authors["maggie"]["name"]}
-        />
+        <div className="article-byline">
+          <div className="article-authors">
+            <AuthorFooter
+              authorImageUrl={authors["mattie"]["photo"]}
+              postDate="July 15, 2024"
+              authorName={authors["mattie"]["name"]}
+            />
+            <AuthorFooter
+              authorImageUrl={authors["destiny"]["photo"]}
+              postDate="July 15, 2024"
+              authorName={authors["destiny"]["name"]}
+            />
+            <AuthorFooter
+              authorImageUrl={authors["nick"]["photo"]}
+              postDate="July 15, 2024"
+              authorName={authors["nick"]["name"]}
+            />
+            <AuthorFooter
+              authorImageUrl={authors["maggie"]["photo"]}
+              postDate="July 15, 2024"
+              authorName={authors["maggie"]["name"]}
+            />
+          </div>
+          <ShareButton />
+        </div>
         
         
         <div class="embed-container">

@@ -1,5 +1,6 @@
 import React from "react";
 import AuthorFooter from "../../components/AuthorFooter";
+import ShareButton from "../../components/ShareButton";
 import { authors } from "../../authors/authors";
 import AffordableHousingBondMap from "./monthlyRoundup/AffordableHousingBondMap";
 
@@ -10,11 +11,16 @@ const SeptemberAffordableHousing = () => {
         <div className="title">
           Affordable Housing Projects see an injection of funds from recent bond sales
         </div>
-        <AuthorFooter
-          authorImageUrl={authors.destiny.photo}
-          postDate="September 15, 2026"
-          authorName={authors.destiny.name}
-        />
+        <div className="article-byline">
+          <div className="article-authors">
+            <AuthorFooter
+              authorImageUrl={authors.destiny.photo}
+              postDate="September 15, 2026"
+              authorName={authors.destiny.name}
+            />
+          </div>
+          <ShareButton />
+        </div>
 
         <div className="subtitle">Bonds for Affordable Housing</div>
         <p>

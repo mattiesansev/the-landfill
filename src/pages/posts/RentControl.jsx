@@ -1,4 +1,5 @@
 import { React, useEffect, useState } from "react";
+import ShareButton from "../../components/ShareButton";
 import headerPhoto from "/src/rent_control.jpeg";
 import { useLocation } from 'react-router-dom';
 import ReactGA from 'react-ga4';
@@ -37,6 +38,7 @@ const Parcels = () => {
         <div className="title">
           A deep dive into rent control in San Francisco
         </div>
+        <ShareButton />
     </div>
     <div className="content" > 
     <div >

@@ -7,10 +7,7 @@ const JulyPublicBankBallotMeasure = () => (
     title="S.F. Voters will vote to create a public bank this fall"
     postDate="July 7, 2026"
     authors={[authors.destiny, authors.mattie]}
-    stats={[
-      { value: "9-2", label: "Vote to place Public Bank measure on the ballot" },
-      { value: "3", label: "Key Focus Areas: Housing, Small Business, Green Infrastructure" },
-    ]}
+    subtitle="San Francisco voters will decide whether to create a public bank that will address financial disparities and fill market gaps in three key areas: affordable housing, small businesses, and green infrastructure."
   >
     <div className="subtitle">A Public Bank Heads to the Ballot</div>
     <p>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ShareButton from "../../components/ShareButton";
 import AffordableHousingBondMap from "./monthlyRoundup/AffordableHousingBondMap";
 import { BOND_PROJECTS } from "./monthlyRoundup/affordableHousingBondData";
 
@@ -16,6 +17,7 @@ const AffordableHousingBonds = () => {
         Projects receiving funds from the city's most recent affordable housing bond issuances.
         Click a star to learn about each project.
       </p>
+      <ShareButton />
 
       <div className="ahb-district-filter" role="group" aria-label="Filter by supervisor district">
         <button className={district === null ? "active" : ""} onClick={() => setDistrict(null)}>
