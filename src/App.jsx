@@ -1,5 +1,5 @@
 import { Suspense } from "react"
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom"
+import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom"
 import Home from "./pages/Home"
 import Footer from "./components/Footer"
 import TitleRow from "./components/TitleRow"
@@ -14,6 +14,8 @@ const Layout = () => (
       <Outlet />
     </Suspense>
     <Footer />
+    {/* New pages open at the top; back/forward returns to where you were. */}
+    <ScrollRestoration />
   </>
 )
 
