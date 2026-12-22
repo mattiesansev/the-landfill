@@ -1,5 +1,6 @@
 import React from "react";
 import AuthorFooter from "../../components/AuthorFooter";
+import ShareButton from "../../components/ShareButton";
 import { authors } from "../../authors/authors";
 
 const SeptemberPermittingContract = () => {
@@ -9,14 +10,19 @@ const SeptemberPermittingContract = () => {
         <div className="title">
           Lurie's New Permitting System: A Costly Contract Under Scrutiny
         </div>
-        <AuthorFooter
-          authorImageUrl={authors.destiny.photo}
-          postDate="September 22, 2026"
-          authorName={authors.destiny.name}
-        />
         <p className="dek">
-          Lurie promised a new permitting system, but his administration's methods of getting there put his administration in hot water
+          Lurie promised a new permitting system, but his administration's methods of getting there put his administration in hot water.
         </p>
+        <div className="article-byline">
+          <div className="article-authors">
+            <AuthorFooter
+              authorImageUrl={authors.destiny.photo}
+              postDate="September 22, 2026"
+              authorName={authors.destiny.name}
+            />
+          </div>
+          <ShareButton />
+        </div>
         <p>
           Reviewing and approving contracts is typically an unnewsworthy process. The
           Supervisors on the Budget and Finance committee review the cost and services,

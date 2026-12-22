@@ -8,10 +8,6 @@ const JulyLandmarkDesignationUpdate = () => (
     title="Landmark Designation Program Update"
     postDate="July 28, 2026"
     authors={[authors.destiny, authors.mattie]}
-    stats={[
-      { value: "21", label: "D8 Residential Designations (Phase 2)" },
-      { value: "1", label: "D11 Historical Designation (Phase 1)" },
-    ]}
   >
     <div className="subtitle">The Landmark Designation Program, Continued</div>
     <p>

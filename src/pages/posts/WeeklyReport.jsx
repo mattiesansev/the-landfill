@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useLocation, Link } from "react-router-dom";
 import ReactGA from "react-ga4";
+import ShareButton from "../../components/ShareButton";
 import VoteCard from "../../components/votes/VoteCard";
 
 const WeeklyReport = () => {
@@ -40,6 +41,7 @@ const WeeklyReport = () => {
             &larr; All Meetings
           </Link>
           <div className="title">Board of Supervisors Meeting</div>
+          <ShareButton />
           <p>Loading...</p>
         </div>
       </div>
@@ -54,6 +56,7 @@ const WeeklyReport = () => {
             &larr; All Meetings
           </Link>
           <div className="title">Board of Supervisors Meeting</div>
+          <ShareButton />
           <p>Report coming soon...</p>
         </div>
       </div>
@@ -67,6 +70,7 @@ const WeeklyReport = () => {
           &larr; All Meetings
         </Link>
         <div className="title">Board of Supervisors Meeting</div>
+        <ShareButton />
         <div className="subtitle">{voteData.meeting.display_date}</div>
 
         <div className="votes-section">

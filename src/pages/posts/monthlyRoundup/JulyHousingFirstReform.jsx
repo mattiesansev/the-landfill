@@ -7,11 +7,9 @@ const JulyHousingFirstReform = () => (
     title="S.F. Board of Supervisors move away from Housing First policies"
     postDate="July 14, 2026"
     authors={[authors.destiny, authors.mattie]}
-    stats={[
-      { value: "2 years", label: "Time Supervisor Dorsey spent on the legislation" },
-      { value: "Drug-free", label: "New requirement for city-funded PSH sites" },
-    ]}
+    subtitle="There is a new requirement for Permanent Supportive Housing (PSH) sites funded by the city: they must be drug-free."
   >
+
     <div className="subtitle">Ending Housing First</div>
     <p>
       For two years District 6 Supervisor Matt Dorsey has worked on legislation to

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ReactGA from "react-ga4";
+import ShareButton from "../../components/ShareButton";
 import {
   MapContainer,
   TileLayer,
@@ -169,6 +170,7 @@ const SupervisorUpdates = () => {
     <div className="single">
       <div className="content">
         <div className="title">What is my district supervisor up to?</div>
+        <ShareButton />
         <p>
           Every week, the San Francisco Board of Supervisors meets to vote on
           legislation that affects your neighborhood. Take a look at our weekly

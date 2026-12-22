@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import AuthorFooter from "../../components/AuthorFooter";
+import ShareButton from "../../components/ShareButton";
 import { authors } from "../../authors/authors";
 
 const SUPERVISORS = [
@@ -373,11 +374,16 @@ const HowBoardWorks = () => {
       <section className="hbw-section">
         <div className="hbw-column">
           <h1 className="hbw-title">SF Board of Supervisors</h1>
-          <AuthorFooter
-            authorImageUrl={authors["mattie"]["photo"]}
-            postDate="April 19, 2026"
-            authorName={authors["mattie"]["name"]}
-          />
+          <div className="article-byline">
+            <div className="article-authors">
+              <AuthorFooter
+                authorImageUrl={authors["mattie"]["photo"]}
+                postDate="April 19, 2026"
+                authorName={authors["mattie"]["name"]}
+              />
+            </div>
+            <ShareButton />
+          </div>
           <figure className="hbw-cover">
             <img src="/img/city_hall_cover.jpg" alt="San Francisco City Hall's dome and facade under a clear blue sky" />
             <figcaption>
