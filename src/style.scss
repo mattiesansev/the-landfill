@@ -308,6 +308,18 @@
             padding: 10px 4px;
           }
         }
+        // One-sentence summary under the title (not a section heading).
+        .dek {
+          font-family: var(--font-serif);
+          font-size: 22px;
+          line-height: 1.45;
+          padding: 0 15px 15px;
+          color: #4a5568;
+          @media (max-width: 850px) {
+            font-size: 19px;
+            padding: 0 4px 10px;
+          }
+        }
         // Article prose is set in the serif; vote cards stay sans.
         p:not(.vote-description) {
           font-family: var(--font-serif);

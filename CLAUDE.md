@@ -42,6 +42,7 @@ Optional fields:
 
 - Homepage, header, and footer styles: `src/styles/_home.scss`, `src/styles/_shell.scss`. Article page styles: `src/style.scss`.
 - Colors and fonts are CSS variables in `src/styles/_tokens.scss`. The whole site uses two fonts: `var(--font-sans)` (Droid Sans, 400/700 only) for nearly everything, and `var(--font-serif)` (Cactus Classical Serif, 400 only, no italic) for summary/dek text and article paragraphs (`.single .content p`, `.hbw-body`). Headings, labels, and vote cards stay sans. Use these variables instead of naming fonts directly.
+- In article pages, put the one-sentence summary under the title in `<p className="dek">` and use `className="subtitle"` only for section headings ("Background", "Hearing", ...). `.subtitle` is heading-sized (45px), so a summary in it renders huge. Roundup stories get this automatically by passing `subtitle="..."` to `RoundupArticleLayout`.
 - `dist/` is build output and is gitignored; Netlify builds the site. Commit `package-lock.json` whenever dependencies change.
 
 ## Adding Weekly Supervisor Meeting Minutes
