@@ -14,9 +14,9 @@ const SeptemberPermittingContract = () => {
           postDate="September 22, 2026"
           authorName={authors.destiny.name}
         />
-        <div className="subtitle">
+        <p className="dek">
           Lurie promised a new permitting system, but his administration's methods of getting there put his administration in hot water
-        </div>
+        </p>
         <p>
           Reviewing and approving contracts is typically an unnewsworthy process. The
           Supervisors on the Budget and Finance committee review the cost and services,

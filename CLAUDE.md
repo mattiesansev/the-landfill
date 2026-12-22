@@ -4,6 +4,47 @@
 
 This is a React website for San Francisco civic data journalism. It includes weekly recaps of SF Board of Supervisors meetings showing how each supervisor voted on important legislation.
 
+## Adding a New Article
+
+Every article is registered in one place: `src/content/articles.js`. Routes (`/post/{slug}`), the homepage, and section pages (`/?category=...`) are all generated from that list. Don't add routes to `App.jsx` or cards to `Home.jsx` by hand.
+
+1. Create the page component in `src/pages/posts/` (default export).
+2. Add an entry to the `articles` array in `src/content/articles.js`:
+
+```javascript
+{
+  slug: "my-new-story",                 // page lives at /post/my-new-story
+  title: "Title as it appears on the article",
+  desc: "One or two sentence summary for homepage cards",
+  section: "historical",                // "historical" | "politics" | "field-notes" (see SECTIONS)
+  authors: [authors.mattie],            // from src/authors/authors.jsx
+  cover: myCoverImage,                  // import from src/img/ or a /public path
+  component: lazy(() => import("../pages/posts/MyNewStory")),
+}
+```
+
+Optional fields:
+- `featured: true` makes this the lead story on the homepage. Keep exactly one article featured; remove the flag from the previous one.
+- `series: SERIES.CITY_HALL` puts it in the homepage's "City Hall, decoded" block instead of the main stream.
+- `coverCredit` is a photo credit, but only if the article itself already credits the image.
+- `coverFit: "contain"` / `coverPosition: "50% 15%"` control how the cover image is cropped.
+- `childRoutes: [{ path: ":date", component: lazy(...) }]` adds sub-pages under `/post/{slug}/`. Leave out `component` to reuse the article's own component.
+- `listed: false` gives the article a route but keeps it off the homepage.
+- `eyebrow` overrides the small label above the title (defaults to the section name).
+
+**Order:** the homepage shows articles in the order they appear in the array, so put new stories near the top.
+
+**No made-up info:** only use real information that already exists in the article (title, authors, photo credits). Never add placeholder read times, credits, dates, or bylines. If a field isn't known, leave it out.
+
+3. Run `npm run build` to verify.
+
+### Styles
+
+- Homepage, header, and footer styles: `src/styles/_home.scss`, `src/styles/_shell.scss`. Article page styles: `src/style.scss`.
+- Colors and fonts are CSS variables in `src/styles/_tokens.scss`. The whole site uses two fonts: `var(--font-sans)` (Droid Sans, 400/700 only) for nearly everything, and `var(--font-serif)` (Cactus Classical Serif, 400 only, no italic) for summary/dek text and article paragraphs (`.single .content p`, `.hbw-body`). Headings, labels, and vote cards stay sans. Use these variables instead of naming fonts directly.
+- In article pages, put the one-sentence summary under the title in `<p className="dek">` and use `className="subtitle"` only for section headings ("Background", "Hearing", ...). `.subtitle` is heading-sized (45px), so a summary in it renders huge. Roundup stories get this automatically by passing `subtitle="..."` to `RoundupArticleLayout`.
+- `dist/` is build output and is gitignored; Netlify builds the site. Commit `package-lock.json` whenever dependencies change.
+
 ## Adding Weekly Supervisor Meeting Minutes
 
 When the user asks to add a new Board of Supervisors meeting to the website, follow these steps:
@@ -126,6 +167,8 @@ Common action types from meeting minutes:
 
 ## File Locations
 
+- Article list (routes + homepage): `src/content/articles.js`
+- Authors: `src/authors/authors.jsx`
 - Vote JSON files: `public/votes/{YYYY-MM-DD}.json`
 - Supervisor images: `public/img/supervisors/`
 - Main component: `src/pages/posts/SupervisorUpdates.jsx`

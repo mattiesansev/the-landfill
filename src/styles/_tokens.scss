@@ -1,0 +1,24 @@
+// Design tokens shared by the whole site (header, footer, homepage, articles).
+:root {
+  --ink: #0b0b0b;
+  --paper: #f7f7f2;
+  --white: #ffffff;
+  --rule: #c7c7c0;
+  --muted: #666861;
+  --muted-strong: #4c5148;
+  --lime: #6fcf2b;
+  --lime-soft: #dff3cf;
+  --green-text: #4ca719;
+  --green-strong: #377d11;
+  --green-dek: #55b91d;
+  --blue-soft: #dbeef2;
+  --mint: #aaefd2;
+  --mint-text: #315846;
+  --button-blue: #0787cc;
+
+  // Droid Sans comes in 400 and 700 only; Cactus Classical Serif in 400 only (no italic).
+  --font-sans: "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Cactus Classical Serif", Georgia, serif;
+
+  --page-max: 1440px;
+}

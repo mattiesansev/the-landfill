@@ -1,76 +1,59 @@
-import React from "react"
-import { Link, useSearchParams, useLocation } from "react-router-dom"
+import React, { useEffect, useState } from "react"
+import { Link, useLocation, useSearchParams } from "react-router-dom"
 import Logo from "../img/logo_transparent.png"
-
-const CATEGORIES = {
-  ALL: "all",
-  HISTORICAL: "historical",
-  POLITICS: "politics",
-  FIELD_NOTES: "field-notes",
-  ROUNDUPS: "roundups"
-};
+import { SECTIONS } from "../content/articles"
 
 const TitleRow = () => {
-  const [searchParams] = useSearchParams();
-  const location = useLocation();
-  const activeCategory = searchParams.get("category") || CATEGORIES.ALL;
+  const [searchParams] = useSearchParams()
+  const activeSection = searchParams.get("category")
+  const location = useLocation()
+  // On tablet/phone the nav collapses behind a menu button (see _shell.scss).
+  const [menuOpen, setMenuOpen] = useState(false)
 
-  // Check if we're on an article page (any /post/... route)
-  const isArticlePage = location.pathname.startsWith("/post/");
-  const isRoundupPage = location.pathname.startsWith("/post/monthly-roundup");
+  // Close the menu after any navigation.
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname, location.search])
+
+  // Close it with Escape too.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [menuOpen])
 
   return (
-    <div className="title_row">
-      <div className="container">
-        <Link to="/" className="nav-logo">
-          <img src={Logo} alt="The Bay Area Data Dump" />
-        </Link>
-
-        {!isArticlePage && (
-          <div className="nav-links">
-            <Link
-              className={`nav-link ${activeCategory === CATEGORIES.ALL ? 'active' : ''}`}
-              to="/"
-            >
-              All Stories
-            </Link>
-            <Link
-              className={`nav-link ${activeCategory === CATEGORIES.HISTORICAL ? 'active' : ''}`}
-              to="/?category=historical"
-            >
-              Historical Deep Dives
-            </Link>
-            <Link
-              className={`nav-link ${activeCategory === CATEGORIES.POLITICS ? 'active' : ''}`}
-              to="/?category=politics"
-            >
-              Local Politics
-            </Link>
-            <Link
-              className={`nav-link ${isRoundupPage ? 'active' : ''}`}
-              to="/post/monthly-roundup"
-            >
-              Monthly Roundups
-            </Link>
-            <Link
-              className={`nav-link ${activeCategory === CATEGORIES.FIELD_NOTES ? 'active' : ''}`}
-              to="/?category=field-notes"
-            >
-              Field Notes
-            </Link>
-          </div>
-        )}
-
-        <div className="nav-secondary">
-          <Link className="link" to="/post/about">
-            About
+    <header className={`title_row ${menuOpen ? "menu-open" : ""}`}>
+      <Link to="/" className="publication-brand" aria-label="Bay Area Data Dump home">
+        <img src={Logo} alt="" className="publication-logo" />
+        <span className="publication-title">Bay Area Data Dump</span>
+      </Link>
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-expanded={menuOpen}
+        aria-controls="site-nav"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span className="menu-toggle-bar" />
+        <span className="menu-toggle-bar" />
+        <span className="menu-toggle-bar" />
+      </button>
+      <nav id="site-nav" className="category-nav" aria-label="Story sections">
+        {SECTIONS.map(({ id, label }) => (
+          <Link key={id} className={activeSection === id ? "active" : ""} to={`/?category=${id}`}>
+            {label}
           </Link>
-          <Link className="link" to="/post/contact">
-            Contact
-          </Link>
-        </div>
-      </div>
-    </div>
+        ))}
+        <Link to="/post/about">About</Link>
+        <Link to="/post/contact">Contact</Link>
+      </nav>
+    </header>
   )
 }
+
 export default TitleRow

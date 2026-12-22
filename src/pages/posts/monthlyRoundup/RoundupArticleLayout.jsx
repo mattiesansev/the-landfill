@@ -13,7 +13,7 @@ const RoundupArticleLayout = ({ title, postDate, authors, subtitle, stats, child
           authorName={author.name}
         />
       ))}
-      {subtitle && <div className="subtitle">{subtitle}</div>}
+      {subtitle && <p className="dek">{subtitle}</p>}
       {stats?.length > 0 && (
         <ul className="isle-modal-stats">
           {stats.map((stat) => (
