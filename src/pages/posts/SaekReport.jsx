@@ -3,25 +3,41 @@ import { authors } from "../../authors/authors";
 import RoundupArticleLayout from "./monthlyRoundup/RoundupArticleLayout";
 import SaekSankey from "./saek/SaekSankey";
 import PartOfTotalBars from "./saek/PartOfTotalBars";
-import { ARRESTS_BY_YEAR, TOTAL } from "./saek/saekData";
+import { ARRESTS_BY_YEAR, CHARGES_BY_YEAR, TOTAL } from "./saek/saekData";
 
-const DATAWRAPPER_ORIGIN = "https://datawrapper.dwcdn.net";
-
-const ARRESTS_CSV = `data:text/csv;charset=utf-8,${encodeURIComponent(
-  ["Year of incident,Arrests,Rape kits", ...ARRESTS_BY_YEAR.map((r) => `${r.label},${r.part},${r.total}`)].join("\n")
+const csvHref = (partHeading, rows) => `data:text/csv;charset=utf-8,${encodeURIComponent(
+  [`Year of incident,${partHeading},Rape kits`, ...rows.map((r) => `${r.label},${r.part},${r.total}`)].join("\n")
 )}`;
 
-const DatawrapperChart = ({ id, version, title, height }) => (
-  <div className="saek-datawrapper">
-    <iframe
-      title={title}
-      id={`datawrapper-chart-${id}`}
-      src={`${DATAWRAPPER_ORIGIN}/${id}/${version}/`}
-      scrolling="no"
-      frameBorder="0"
-      height={height}
+// Bars for one outcome (arrests, charges) out of all kits, with its data and sources.
+const KitRateFigure = ({ title, dek, rows, partHeading, csvName, note }) => (
+  <figure className="saek-figure saek-figure--text-width">
+    <h2>{title}</h2>
+    <div className="saek-figure-dek">{dek}</div>
+    <PartOfTotalBars
+      rows={rows}
+      caption={`${partHeading} and rape kits by year of incident, 2020 to 2025`}
+      rowHeading="Year"
+      partHeading={partHeading}
+      totalHeading="Kits"
+      rateHeading="Rate"
     />
-  </div>
+    <figcaption>
+      {note}{" "}
+      <a href={csvHref(partHeading, rows)} download={csvName}>
+        Download the data (CSV)
+      </a>
+      . Sources:{" "}
+      <a href="https://www.sanfranciscopolice.org/sexual-assault-evidence-kit-saek-reports" target="_blank" rel="noopener noreferrer">
+        SFPD evidence kit reports
+      </a>
+      ;{" "}
+      <a href="https://data.sf.gov/d/czsm-3ei3" target="_blank" rel="noopener noreferrer">
+        District Attorney actions on arrests
+      </a>
+      .
+    </figcaption>
+  </figure>
 );
 
 // Unlisted draft: reachable only by URL, and search engines are told to skip it.
@@ -32,20 +48,6 @@ const SaekReport = () => {
     meta.content = "noindex, nofollow";
     document.head.appendChild(meta);
     return () => meta.remove();
-  }, []);
-
-  // Datawrapper charts report their own height as the page width changes.
-  useEffect(() => {
-    const onMessage = (e) => {
-      const heights = e.origin === DATAWRAPPER_ORIGIN && e.data?.["datawrapper-height"];
-      if (!heights) return;
-      document.querySelectorAll(".saek-datawrapper iframe").forEach((iframe) => {
-        if (iframe.contentWindow !== e.source) return;
-        Object.values(heights).forEach((h) => { iframe.style.height = `${h}px`; });
-      });
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   return (
@@ -158,39 +160,27 @@ const SaekReport = () => {
           decision. An analysis by the Bay Area Data Dump of actions taken by the District Attorney’s
           office shows an 8% arrest rate for cases related to rape kits between 2020 and 2025.
         </p>
-        <figure className="saek-figure saek-figure--text-width">
-          <h2>About 8% of rape kits led to an arrest</h2>
-          <div className="saek-figure-dek">Kits received and arrests, by year of incident.</div>
-          <PartOfTotalBars
-            rows={ARRESTS_BY_YEAR}
-            caption="Arrests and rape kits by year of incident, 2020 to 2025"
-            rowHeading="Year"
-            partHeading="Arrests"
-            totalHeading="Kits"
-            rateHeading="Rate"
-          />
-          <figcaption>
-            <a href={ARRESTS_CSV} download="sf-rape-kit-arrests-2020-2025.csv">
-              Download the data (CSV)
-            </a>
-            . Sources:{" "}
-            <a href="https://www.sanfranciscopolice.org/sexual-assault-evidence-kit-saek-reports" target="_blank" rel="noopener noreferrer">
-              SFPD evidence kit reports
-            </a>
-            ;{" "}
-            <a href="https://data.sf.gov/d/czsm-3ei3" target="_blank" rel="noopener noreferrer">
-              District Attorney actions on arrests
-            </a>
-            .
-          </figcaption>
-        </figure>
+        <KitRateFigure
+          title="About 8% of rape kits led to an arrest"
+          dek="Kits received and arrests, by year of incident."
+          rows={ARRESTS_BY_YEAR}
+          partHeading="Arrests"
+          csvName="sf-rape-kit-arrests-2020-2025.csv"
+          note="Some kits have more than one arrest record."
+        />
         <p>
           Not all arrests end in charges being filed, with some cases being dismissed or needing
           further investigation. Overall, 5% of rape kits have ended in charges being filed by the
-          District Attorney. In most years less than 1% of all arrests related to rape kits lead to
-          charges being filed.
+          District Attorney. By year, that share ranged from about 3% to 7%.
         </p>
-        <DatawrapperChart id="y6OHN" version={2} title="Share of rape kits that led to charges being filed, by year" height={276} />
+        <KitRateFigure
+          title="About 5% of rape kits led to charges"
+          dek="Kits received and charges filed, by year of incident."
+          rows={CHARGES_BY_YEAR}
+          partHeading="Charges"
+          csvName="sf-rape-kit-charges-2020-2025.csv"
+          note="Some kits have more than one charge record."
+        />
         <p>
           Based on the state definition of probable cause, more cases should be reaching the District
           Attorney. Supervisor Bilal Mahmood recognized this incongruence between state and local

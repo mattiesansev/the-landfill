@@ -2817,10 +2817,4 @@ $hbw-mobile: 770px;
   .saek-column { font-size: 14px; fill: var(--muted-strong); }
   .saek-label { font-size: 15px; fill: var(--ink); }
   .saek-value { font-weight: 700; }
-
-  .saek-datawrapper {
-    margin: 28px 10%;
-    @media (max-width: 850px) { margin: 24px 4px; }
-    iframe { display: block; width: 100%; border: 0; }
-  }
 }
