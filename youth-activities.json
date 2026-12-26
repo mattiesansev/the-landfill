@@ -1,0 +1,1 @@
+{"by-type":{"signature":"[\"8i3s-ih2a\",{\"$select\":\"events_category AS s, count(*) AS y\",\"$where\":\"events_category IS NOT NULL\",\"$group\":\"s\",\"$order\":\"y DESC\",\"$limit\":1000}]","rows":[{"s":"Sports & Recreation","y":"1542"},{"s":"Library Events","y":"741"}],"updated":"Sat, 26 Dec 2026 15:07:36 GMT","savedAt":"2026-12-26T16:13:34.792Z"}}

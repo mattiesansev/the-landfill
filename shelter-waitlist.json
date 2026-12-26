@@ -1,0 +1,1 @@
+{"now":{"signature":"[\"w4sk-nq57\",{\"$select\":\"count(*) AS y, max(data_as_of) AS last\"}]","rows":[{"y":"398","last":"2026-12-25T11:36:00.000"}],"updated":"Fri, 25 Dec 2026 19:54:53 GMT","savedAt":"2026-12-26T16:12:58.682Z"}}

@@ -1,0 +1,1 @@
+{"by-type":{"signature":"[\"wfq4-upmv\",{\"$select\":\"resource_type AS s, count(*) AS y\",\"$where\":\"resource_type IS NOT NULL\",\"$group\":\"s\",\"$order\":\"y DESC\",\"$limit\":1000}]","rows":[{"s":"drinking_water","y":"310"},{"s":"restroom","y":"204"},{"s":"out_of_service","y":"1"}],"updated":"Tue, 01 Dec 2026 17:11:02 GMT","savedAt":"2026-12-26T16:13:33.737Z"}}
