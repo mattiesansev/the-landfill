@@ -16,6 +16,12 @@
   --mint-text: #315846;
   --button-blue: #0787cc;
 
+  // Chart series, used in this order. Checked for color blindness; don't reorder.
+  --chart-1: #377d11;
+  --chart-2: #0787cc;
+  --chart-3: #d9730d;
+  --chart-4: #7a4fc4;
+
   // Droid Sans comes in 400 and 700 only; Cactus Classical Serif in 400 only (no italic).
   --font-sans: "Droid Sans", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Cactus Classical Serif", Georgia, serif;

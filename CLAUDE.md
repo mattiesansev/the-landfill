@@ -45,6 +45,37 @@ Optional fields:
 - In article pages, put the one-sentence summary under the title in `<p className="dek">` and use `className="subtitle"` only for section headings ("Background", "Hearing", ...). `.subtitle` is heading-sized (45px), so a summary in it renders huge. Roundup stories get this automatically by passing `subtitle="..."` to `RoundupArticleLayout`.
 - `dist/` is build output and is gitignored; Netlify builds the site. Commit `package-lock.json` whenever dependencies change.
 
+## Data Library (`/data`) and Shared Charts
+
+`/data` charts San Francisco's public datasets, grouped into expandable sections. Everything on it is generated from `src/data/sources.js`. Charts query the city's open data API (data.sf.gov) in the reader's browser, so they stay current without a rebuild.
+
+**Use a chart in an article:**
+
+```jsx
+import DataChart from "../../components/charts/DataChart"
+
+<DataChart source="evictions" />                                  // both views, with a switcher
+<DataChart source="evictions" view="reasons" switcher={false} />  // one view
+```
+
+`source` and `view` are ids from `src/data/sources.js`. `title` overrides the heading.
+
+**Add a source:** add an entry to `SOURCES` (the file's header explains each field) using the `overTime`, `ranking`, `scorecard`, `flags` or `total` helpers. Put the most useful view first. Then run `npm run check:data my-source-id`, which runs it against live data and prints the summary sentence readers will see. Check that sentence by hand.
+
+- Read the dataset's description on data.sf.gov before writing a `note`. Don't explain a jump or gap unless the city does.
+- Look for duplicate rows, missing months and changes in how things are counted. Use `missing` for blank periods and `compare: false` when a before-and-after comparison would mislead.
+- Don't hardcode the current year. Use `LAST_FY`, `THIS_FY` or `latest`.
+- Reports that are only PDFs or dashboards go in `REPORTS` until their data is available.
+- Chart colors are `--chart-1` to `--chart-4` in `_tokens.scss`, used in order. Styles are in `src/styles/_data.scss`.
+
+| File | Purpose |
+|------|---------|
+| `src/data/sources.js` | List of sources, their queries and views |
+| `src/data/soda.js` | Fetching, caching, shaping rows, summary sentences |
+| `src/components/charts/DataChart.jsx` | The shared chart card |
+| `src/pages/DataLibrary.jsx`, `DatasetSearch.jsx` | The page and the search of all city datasets |
+| `scripts/check-data-sources.mjs` | `npm run check:data` |
+
 ## Adding Weekly Supervisor Meeting Minutes
 
 When the user asks to add a new Board of Supervisors meeting to the website, follow these steps:
