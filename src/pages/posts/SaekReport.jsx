@@ -14,24 +14,19 @@ const ARRESTS_CSV = csvHref([
   ...ARRESTS_BY_YEAR.map((r) => `${r.label},${r.total},${r.part}`),
 ]);
 
-// Arrests and charges as a share of each year's own kits, with all years last.
-const RATES = ARRESTS_BY_YEAR.map((r, i) => ({
-  label: r.label, kits: r.total, arrests: r.part, charges: CHARGES_BY_YEAR[i].part,
-}));
+// Charges as a share of each year's own kits, with all years last.
 const ALL_YEARS = {
-  label: "All years", kits: sum(RATES, "kits"), arrests: sum(RATES, "arrests"), charges: sum(RATES, "charges"),
+  label: "All years", part: sum(CHARGES_BY_YEAR, "part"), total: sum(CHARGES_BY_YEAR, "total"),
 };
-const RATES_CSV = csvHref([
-  "Year of incident,Rape kits,Arrests,Charges filed,Arrest rate,Charge rate",
-  ...[...RATES, ALL_YEARS].map((r) =>
-    [r.label, r.kits, r.arrests, r.charges, rate(r.arrests, r.kits), rate(r.charges, r.kits)].join(",")),
+const CHARGES_CSV = csvHref([
+  "Year of incident,Rape kits,Charges filed,Charge rate",
+  ...[...CHARGES_BY_YEAR, ALL_YEARS].map((r) => [r.label, r.total, r.part, rate(r.part, r.total)].join(",")),
 ]);
 
 const RateRow = ({ row }) => (
   <tr>
     <th scope="row">{row.label}</th>
-    <td>{rate(row.arrests, row.kits)}</td>
-    <td>{rate(row.charges, row.kits)}</td>
+    <td>{rate(row.part, row.total)}</td>
   </tr>
 );
 
@@ -194,28 +189,27 @@ const SaekReport = () => {
           District Attorney. By year, that share ranged from about 3% to 7%.
         </p>
         <figure className="saek-figure saek-figure--text-width">
-          <h2>About 8% of rape kits led to an arrest, and 5% to charges</h2>
+          <h2>About 5% of rape kits led to charges</h2>
           <div className="saek-figure-dek">Share of each year’s rape kits, by year of incident.</div>
           <table className="rate-table">
-            <caption>Share of rape kits that led to an arrest and to charges, 2020 to 2025</caption>
+            <caption>Share of rape kits that led to charges, 2020 to 2025</caption>
             <thead>
               <tr>
                 <th scope="col">Year</th>
-                <th scope="col">Led to an arrest</th>
                 <th scope="col">Led to charges</th>
               </tr>
             </thead>
             <tbody>
-              {RATES.map((r) => <RateRow key={r.label} row={r} />)}
+              {CHARGES_BY_YEAR.map((r) => <RateRow key={r.label} row={r} />)}
             </tbody>
             <tfoot>
               <RateRow row={ALL_YEARS} />
             </tfoot>
           </table>
           <KitCaption
-            note="Based on arrest and charge records. Some kits have more than one."
-            csv={RATES_CSV}
-            csvName="sf-rape-kit-rates-2020-2025.csv"
+            note="Some kits have more than one charge record."
+            csv={CHARGES_CSV}
+            csvName="sf-rape-kit-charges-2020-2025.csv"
           />
         </figure>
         <p>
