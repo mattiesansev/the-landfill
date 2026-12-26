@@ -2,6 +2,7 @@
   "month": "2026-04",
   "display_month": "April 2026",
   "authors": ["destiny", "mattie"],
+  "mainStoryImage": "/img/roundups/sf_landmark.jpg",
   "headline_stats": [
     { "value": "22", "label": "Committee & Board Meetings" },
     { "value": "11", "label": "Hearings" },

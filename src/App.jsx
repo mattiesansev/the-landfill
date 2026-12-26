@@ -1,90 +1,61 @@
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom"
+import { Suspense } from "react"
+import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom"
 import Home from "./pages/Home"
 import Footer from "./components/Footer"
-import "./style.scss"
-import LandfillMap from "./pages/posts/LandfillMap"
-import AboutUs from "./pages/AboutUs"
 import TitleRow from "./components/TitleRow"
-import Contact from "./pages/Contact";
-import Parcels from "./pages/posts/RentControl"
-import SupervisorUpdates from "./pages/posts/SupervisorUpdates"
-import WeeklyReport from "./pages/posts/WeeklyReport"
-import UrbanForestryHistory from "./pages/posts/UrbanForestryHistory"
-import MonthlyRoundup from "./pages/posts/MonthlyRoundup"
-import HowBoardWorks from "./pages/posts/HowBoardWorks"
-import AffordableHousingBonds from "./pages/posts/AffordableHousingBonds"
-import SaekReport from "./pages/posts/SaekReport"
+import Contact from "./pages/Contact"
+import { articles, getSectionLabel } from "./content/articles"
+import "./style.scss"
 
-const Layout = () => {
-  return (
-    <>
-      <TitleRow />
+const Layout = () => (
+  <>
+    <TitleRow />
+    <Suspense fallback={<main className="page-loading" aria-busy="true" />}>
       <Outlet />
-      <Footer />
-    </>
+    </Suspense>
+    <Footer />
+    {/* New pages open at the top; back/forward returns to where you were. */}
+    <ScrollRestoration />
+  </>
+)
+
+const ArticleRoute = ({ article, Page }) => {
+  const category = getSectionLabel(article.section)
+  if (!category) return <Page />
+
+  return (
+    <div className="article-page">
+      <div className="article-category">{category}</div>
+      <Page />
+    </div>
   )
 }
+
+// One route per article (plus any child routes like /post/supervisor-updates/:date),
+// generated from src/content/articles.js.
+const articleRoutes = articles.flatMap((article) => {
+  const { slug, component: Page, childRoutes = [] } = article
+  return [
+    { path: `/post/${slug}`, element: <ArticleRoute article={article} Page={Page} /> },
+    ...childRoutes.map(({ path, component: Child = Page }) => ({
+      path: `/post/${slug}/${path}`,
+      element: <ArticleRoute article={article} Page={Child} />,
+    })),
+  ]
+})
+
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
     children: [
-      {
-        path: "/",
-        element: <Home />,
-      },
-      {
-        path: "/post/bay-area-landfills",
-        element: <LandfillMap />,
-      },
-      {
-        path: "/post/about",
-        element: <AboutUs />,
-      },
-      {
-        path:"/post/contact",
-        element: <Contact/>
-      },
-      {
-        path: "/post/rent-control-analysis",
-        element: <Parcels />
-      },
-      {
-        path: "/post/supervisor-updates",
-        element: <SupervisorUpdates />
-      },
-      {
-        path: "/post/supervisor-updates/:date",
-        element: <WeeklyReport />
-      },
-      {
-        path: "/post/urban-forestry-history",
-        element: <UrbanForestryHistory/>
-      },
-      {
-        path: "/post/monthly-roundup",
-        element: <MonthlyRoundup />
-      },
-      {
-        path: "/post/monthly-roundup/:month",
-        element: <MonthlyRoundup />
-      },
-      {
-        path: "/post/how-board-works",
-        element: <HowBoardWorks />
-      },
-      {
-        path: "/post/affordable-housing-bonds",
-        element: <AffordableHousingBonds />
-      },
-      {
-        // Unlisted draft: do not link to this from anywhere on the site
-        path: "/post/saek-2026-draft-7q4m",
-        element: <SaekReport />
-      },
+      { path: "/", element: <Home /> },
+      { path: "/post/contact", element: <Contact /> },
+      ...articleRoutes,
     ],
   },
 ])
+
 function App() {
   return (
     <div className="app">

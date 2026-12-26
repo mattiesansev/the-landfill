@@ -7,6 +7,7 @@ const AuthorFooter = (props) => {
       <img src={authorImageUrl}></img>
       <div className="info">
         <span>{authorName}</span>
+        {postDate && <span className="post-date">{postDate}</span>}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import ShareButton from "../../../components/ShareButton";
 import { AVAILABLE_ROUNDUPS } from "./roundupIndex";
 
 const YearView = ({ year }) => {
@@ -13,6 +14,7 @@ const YearView = ({ year }) => {
       <div className="roundup-eyebrow">Board of Supervisors</div>
       <h1 className="year-view-title">{year} Monthly Roundups</h1>
       <p className="year-view-subtitle">Click a month to explore</p>
+      <ShareButton />
       <div className="year-sticky-board">
         {AVAILABLE_ROUNDUPS.map(({ yearMonth, label }, i) => (
           <div

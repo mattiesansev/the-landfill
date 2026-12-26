@@ -1,133 +1,177 @@
-import React from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import rentControlCover from "/src/rent_control.jpeg"
-import supervisorCover from "/src/img/RepsMap.png"
-import { authors } from "../authors/authors";
-import landfillCover from "/src/header.jpg"
-import aboutUsCover from "../img/group.jpg"
-import ReactGA from 'react-ga4';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useEffect } from "react"
+import { Link, useLocation, useSearchParams } from "react-router-dom"
+import ReactGA from "react-ga4"
 import Logo from "../img/logo_transparent.png"
-import treeArticleCover from "../img/cover_tree_article.png"
+import {
+  SERIES,
+  getEyebrow,
+  getSectionLabel,
+  listedArticles,
+} from "../content/articles"
 
+ReactGA.initialize("G-NR2T70PVBG")
 
-ReactGA.initialize('G-NR2T70PVBG');
+const NEWSLETTER_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfffPb045GrsatVJLg6jUN1nOprh2NlREhJgmIUfmxBFC_T_w/viewform?usp=dialog"
 
-const CATEGORIES = {
-  ALL: "all",
-  HISTORICAL: "historical",
-  POLITICS: "politics",
-  FIELD_NOTES: "field-notes"
-};
+const RAIL_SIZE = 3
+
+const postPath = (article) => `/post/${article.slug}`
+
+const authorNames = (article) => article.authors.map((a) => a.name).join(", ")
+
+const StoryMeta = ({ article }) => (
+  <div className="story-meta">
+    <span>{getEyebrow(article)}</span>
+    {article.authors.length > 0 && <span>{authorNames(article)}</span>}
+  </div>
+)
+
+const CoverImage = ({ article, className }) => (
+  <img
+    className={className}
+    src={article.cover}
+    alt=""
+    style={{
+      objectFit: article.coverFit || "cover",
+      objectPosition: article.coverPosition,
+    }}
+  />
+)
+
+/**
+ * Splits the article list into homepage slots.
+ * - lead: the article marked `featured`, or the first one if none is featured here
+ * - rail: the next few articles
+ * - more: everything else
+ * On the main homepage, recurring series (City Hall) get their own block, so they
+ * are left out of the main stream to avoid showing them twice.
+ */
+const layoutArticles = (sectionId) => {
+  const isHomePage = !sectionId
+  const stream = isHomePage
+    ? listedArticles.filter((a) => a.series !== SERIES.CITY_HALL || a.featured)
+    : listedArticles.filter((a) => a.section === sectionId)
+
+  const lead = stream.find((a) => a.featured) ?? stream[0]
+  const rest = stream.filter((a) => a !== lead)
+
+  return {
+    isHomePage,
+    lead,
+    rail: rest.slice(0, RAIL_SIZE),
+    more: rest.slice(RAIL_SIZE),
+    cityHall: isHomePage
+      ? listedArticles.filter((a) => a.series === SERIES.CITY_HALL && !a.featured)
+      : [],
+  }
+}
 
 const Home = () => {
-  const location = useLocation();
-  const [searchParams] = useSearchParams();
-  const activeCategory = searchParams.get("category") || CATEGORIES.ALL;
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
+  const sectionId = searchParams.get("category")
+  const { isHomePage, lead, rail, more, cityHall } = layoutArticles(sectionId)
 
   useEffect(() => {
-    ReactGA.send({ hitType: 'pageview', page: location.pathname });
-  }, [location]);
+    ReactGA.send({ hitType: "pageview", page: location.pathname })
+  }, [location])
 
-  const posts = [
-    {
-      id: "how-board-works",
-      title: "How the Board of Supervisors Works",
-      desc: "Dive into how the board of supervisors functions in San Francisco",
-      img: "/img/city_hall_cover.jpg",
-      authors: [authors.mattie],
-      category: CATEGORIES.POLITICS
-    },
-    {
-      id: "monthly-roundup",
-      title: "Board of Supervisors Monthly Roundup",
-      desc: "A monthly digest of the most discussed and debated topics from the SF Board of Supervisors.",
-      img: supervisorCover,
-      imgFit: "contain",
-      authors: [authors.mattie],
-      category: CATEGORIES.POLITICS
-    },
-    {
-      id: "urban-forestry-history",
-      title: "The History of San Francisco's Urban Forest",
-      desc: "San Francisco’s urban forest has taken many different shapes over the past century. From sand dunes and sidewalks to a budding urban forest, this article follows the story of the City’s urban forest and its past, present, and future.",
-      img: treeArticleCover,
-      authors:[authors.destiny],
-      category: CATEGORIES.HISTORICAL
-    },
-    {
-      id: "bay-area-landfills",
-      title:
-        "An analysis and visualization of abandoned and illegal landfills across the Bay Area",
-      desc: "We researched and visualized all of the abandoned landfills across the bay area.",
-      img: landfillCover,
-      authors: [authors.mattie, authors.destiny, authors.nick, authors.maggie],
-      category: CATEGORIES.HISTORICAL
-    },
-    {
-      id: "rent-control-analysis",
-      title: "Rent control, taxes, and community uproar in San Francisco",
-      desc: "A timeline and history of rent control since the 1970s.",
-      img: rentControlCover,
-      authors: [authors.mattie, authors.destiny, authors.nick, authors.maggie],
-      category: CATEGORIES.HISTORICAL
-    },
-    {
-      id: "supervisor-updates",
-      title: "What is my district supervisor up to?",
-      desc: "Weekly recaps of SF Board of Supervisors meetings - votes, debates, and decisions that affect your neighborhood.",
-      img: supervisorCover,
-      imgFit: "contain",
-      authors: [authors.mattie],
-      category: CATEGORIES.POLITICS
-    },
-    {
-      id: "about",
-      title: "Learn more about our team!",
-      desc: "Curious to learn about the people who put this site together?",
-      img: aboutUsCover,
-      imgPosition: "50% 15%",
-      authors: [],
-      category: CATEGORIES.ALL
-    },
-  ];
-
-  const filteredPosts = activeCategory === CATEGORIES.ALL
-    ? posts
-    : posts.filter(post => post.category === activeCategory);
+  if (!lead) {
+    return (
+      <main className="home home-empty">
+        <p className="section-kicker">{getSectionLabel(sectionId) ?? "Stories"}</p>
+        <h1>New reporting is on the way.</h1>
+        <p>We’re working on stories for this section. Check back soon.</p>
+        <Link className="editorial-button" to="/">Back to all stories</Link>
+      </main>
+    )
+  }
 
   return (
-    <div className="home">
-      <div className="section-header">
-        <Link to="/" className="logo-link">
-          <img src={Logo} alt="The Bay Area Data Dump" className="home-logo" />
-        </Link>
-        <h1 className="section-heading">The Bay Area Data Dump</h1>
-        <p className="section-subheading">The Bay Area Data Dump is a local news blog run by four San Francisco residents and enthusiasts. Come hang out with us while we write about anything and everything that we find interesting about the Bay Area, from abandoned landfills to scenic bus routes!</p>
-      </div>
-      <div className="posts">
-        {filteredPosts.length > 0 ? (
-          filteredPosts.map((post) => (
-            <div className="post" key={post.id}>
-              <Link className="link" to={`/post/${post.id}`}>
-                <div className="img" style={post.imgFit ? { background: '#e2eef3' } : undefined}>
-                  <img src={post.img} alt="" style={{ objectFit: post.imgFit, objectPosition: post.imgPosition }} />
-                </div>
-                <div className="content">
-                  <div className="title">{post.title}</div>
-                  <div className="description">{post.desc}</div>
-                </div>
-              </Link>
-            </div>
-          ))
-        ) : (
-          <div className="no-posts">
-            <p>We're hard at work here! Come back soon :)</p>
+    <main className="home">
+      <section className="lead-section" id="latest">
+        <Link className="lead-story" to={postPath(lead)}>
+          <div className="lead-image">
+            <CoverImage article={lead} />
           </div>
+          {lead.coverCredit && <p className="image-credit">{lead.coverCredit}</p>}
+          <StoryMeta article={lead} />
+          <h1>{lead.title}</h1>
+          <p className="lead-dek">{lead.desc}</p>
+        </Link>
+
+        {rail.length > 0 && (
+          <aside className="story-rail" aria-label="Latest stories">
+            <div className="rail-heading">
+              <span>Latest stories</span>
+            </div>
+            {rail.map((article) => (
+              <Link className="rail-story" to={postPath(article)} key={article.slug}>
+                <div>
+                  <span className="rail-eyebrow">{getEyebrow(article)}</span>
+                  <h2>{article.title}</h2>
+                  {article.authors.length > 0 && (
+                    <span className="rail-byline">{authorNames(article)}</span>
+                  )}
+                </div>
+                <CoverImage article={article} />
+              </Link>
+            ))}
+          </aside>
         )}
-      </div>
-    </div>
-  );
-};
-export default Home;
+      </section>
+
+      {cityHall.length > 0 && (
+        <section className="city-hall-section" id="city-hall">
+          <div className="section-intro">
+            <h2>City Hall, decoded.</h2>
+            <p>Follow the votes, people, and policy debates shaping San Francisco each week and month.</p>
+          </div>
+          <div className="city-hall-grid">
+            {cityHall.map((article) => (
+              <Link className="city-hall-card" to={postPath(article)} key={article.slug}>
+                <h3>{article.title}</h3>
+                <p>{article.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {more.length > 0 && (
+        <section className="more-section">
+          <div className="section-title-row">
+            <h2>More stories</h2>
+            <Link to="/post/about">Meet our team <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="more-grid">
+            {more.map((article) => (
+              <Link className="more-card" to={postPath(article)} key={article.slug}>
+                <CoverImage article={article} />
+                <StoryMeta article={article} />
+                <h3>{article.title}</h3>
+                <p>{article.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {isHomePage && (
+        <section className="newsletter-section" id="newsletter">
+          <div className="newsletter-message">
+            <h2>Join the Data Dump!</h2>
+            <p>Be the first to hear about new articles and updates to the blog.</p>
+            <a className="newsletter-button" href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer">
+              Join the newsletter <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <img className="newsletter-logo" src={Logo} alt="" />
+        </section>
+      )}
+    </main>
+  )
+}
+
+export default Home

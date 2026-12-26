@@ -1,0 +1,282 @@
+// Site header and footer, shown on every page.
+$tablet: 900px;
+$phone: 620px;
+
+.app > .container {
+  width: 100%;
+}
+
+// Browsers don't let form controls inherit the page font by default.
+// :where() keeps this at zero specificity so any component style still wins.
+:where(.app) :where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.app .title_row {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 82px;
+  padding: 0 max(24px, calc((100vw - var(--page-max)) / 2));
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--ink);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-sans);
+
+  .publication-brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 13px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .publication-logo {
+    width: 58px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .publication-title {
+    font-family: var(--font-sans);
+    font-size: clamp(27px, 2.4vw, 38px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .category-nav {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    gap: 28px;
+
+    a {
+      position: relative;
+      flex: 0 0 auto;
+      padding: 31px 0 27px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+
+      &::after {
+        position: absolute;
+        right: 0;
+        bottom: 20px;
+        left: 0;
+        height: 2px;
+        background: var(--lime);
+        content: "";
+        opacity: 0;
+        transform: scaleX(0);
+        transition: 160ms ease;
+      }
+
+      &:hover::after,
+      &.active::after {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  // Hamburger button, only shown on tablet/phone.
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0 10px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .menu-toggle-bar {
+    display: block;
+    height: 2px;
+    background: var(--ink);
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+
+  // Bars turn into an X while the menu is open.
+  &.menu-open .menu-toggle-bar {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
+  @media (max-width: $tablet) {
+    gap: 28px;
+    min-height: 72px;
+    padding: 0 16px;
+
+    .publication-title {
+      font-size: 25px;
+    }
+
+    .publication-logo {
+      width: 50px;
+      height: 38px;
+    }
+
+    // The nav collapses behind the menu button and drops down below the header.
+    .menu-toggle {
+      display: flex;
+    }
+
+    .category-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 4px 16px 12px;
+      background: var(--white);
+      border-bottom: 1px solid var(--ink);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+
+      a {
+        padding: 16px 0;
+        font-size: 16px;
+        border-bottom: 1px solid var(--rule);
+
+        &:last-child {
+          border-bottom: 0;
+        }
+
+        // A lime bar at the left marks the current section instead of the underline.
+        &::after {
+          top: 14px;
+          right: auto;
+          bottom: 14px;
+          left: -16px;
+          width: 4px;
+          height: auto;
+          transform: none;
+        }
+
+        &:hover::after {
+          opacity: 0;
+        }
+
+        &.active::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    &.menu-open .category-nav {
+      display: flex;
+    }
+  }
+
+  @media (max-width: $phone) {
+    gap: 22px;
+
+    .publication-title {
+      font-size: 21px;
+    }
+
+    .publication-logo {
+      width: 44px;
+      height: 34px;
+    }
+  }
+}
+
+// Keeps space below a page while it lazy-loads, so the footer doesn't jump.
+.app .page-loading {
+  min-height: 100vh;
+}
+
+.app footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 36px;
+  margin-top: 100px;
+  padding: 36px max(36px, calc((100vw - var(--page-max)) / 2));
+  background: var(--white);
+  border-top: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-sans);
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .footer-logo {
+    width: 54px;
+    height: 42px;
+    object-fit: contain;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+
+    a {
+      color: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  }
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr auto;
+
+    p {
+      display: none;
+    }
+  }
+
+  @media (max-width: $phone) {
+    grid-template-columns: 1fr;
+
+    .footer-links {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// The homepage ends in its own spaced-out newsletter card.
+.app .home + footer {
+  margin-top: 0;
+}

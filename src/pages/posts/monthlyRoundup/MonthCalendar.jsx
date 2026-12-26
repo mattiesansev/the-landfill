@@ -1,8 +1,9 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import IsleModal from "./IsleModal";
 import { authors as authorData } from "../../../authors/authors";
 import AuthorFooter from "../../../components/AuthorFooter";
+import ShareButton from "../../../components/ShareButton";
 
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
@@ -11,7 +12,7 @@ const MONTH_NAMES = [
 
 const MonthCalendar = ({ data, yearMonth }) => {
   const navigate = useNavigate();
-  const [activeIsle, setActiveIsle] = useState(null);
+  const [selectedIsle, setSelectedIsle] = useState(null);
 
   const [yearStr, monthStr] = yearMonth.split("-");
   const year = parseInt(yearStr, 10);
@@ -27,17 +28,20 @@ const MonthCalendar = ({ data, yearMonth }) => {
         <div className="roundup-eyebrow">Board of Supervisors</div>
         <h1 className="roundup-page-title">{MONTH_NAMES[monthIndex]} Roundup</h1>
         <p className="roundup-page-subtitle">Your monthly digest of city governance</p>
-        {data?.authors && data.authors.length > 0 && (
-          <div className="roundup-authors">
-            {data.authors.map((key) => authorData[key] && (
-              <AuthorFooter
-                key={key}
-                authorImageUrl={authorData[key].photo}
-                authorName={authorData[key].name}
-              />
-            ))}
-          </div>
-        )}
+        <div className="article-byline article-byline--centered">
+          {data?.authors && data.authors.length > 0 && (
+            <div className="roundup-authors">
+              {data.authors.map((key) => authorData[key] && (
+                <AuthorFooter
+                  key={key}
+                  authorImageUrl={authorData[key].photo}
+                  authorName={authorData[key].name}
+                />
+              ))}
+            </div>
+          )}
+          <ShareButton />
+        </div>
       </div>
 
       {data?.headline_stats && (
@@ -62,8 +66,9 @@ const MonthCalendar = ({ data, yearMonth }) => {
           {data.isles.map((isle, i) => (
             <button
               key={isle.id}
+              type="button"
               className={`isle-sticky-note isle-sticky-note--${(i % 4) + 1}`}
-              onClick={() => setActiveIsle(isle)}
+              onClick={() => setSelectedIsle(isle)}
             >
               <span className="isle-sticky-title">{isle.title}</span>
               {isle.stats && isle.stats.map((stat, j) => (
@@ -77,7 +82,7 @@ const MonthCalendar = ({ data, yearMonth }) => {
         </div>
       )}
 
-      <IsleModal isle={activeIsle} onClose={() => setActiveIsle(null)} />
+      <IsleModal isle={selectedIsle} onClose={() => setSelectedIsle(null)} />
     </div>
   );
 };

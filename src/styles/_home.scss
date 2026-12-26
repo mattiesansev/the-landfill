@@ -1,0 +1,443 @@
+// Homepage and section pages (/?category=...).
+$tablet: 900px;
+$newsletter-stack: 760px;
+$phone: 620px;
+
+@mixin page-width {
+  width: min(100% - 72px, var(--page-max));
+  margin-right: auto;
+  margin-left: auto;
+
+  @media (max-width: $tablet) {
+    width: min(100% - 32px, var(--page-max));
+  }
+}
+
+@mixin full-bleed-padding($vertical) {
+  padding: $vertical max(36px, calc((100vw - var(--page-max)) / 2));
+
+  @media (max-width: $tablet) {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@mixin label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app .home {
+  display: block;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    background: var(--blue-soft);
+  }
+
+  // Shared big headings
+  .section-intro h2,
+  .section-title-row h2,
+  .newsletter-section h2,
+  &.home-empty h1 {
+    margin: 10px 0 18px;
+    font-size: clamp(48px, 5vw, 80px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .section-kicker {
+    margin: 0;
+    color: var(--green-strong);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .story-meta {
+    @include label;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin: 0 0 12px;
+    color: var(--muted);
+
+    span:first-child {
+      color: var(--green-text);
+    }
+  }
+
+  // Lead story + "Latest stories" rail
+  .lead-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+    gap: 52px;
+    padding: 48px 0 72px;
+    @include page-width;
+
+    @media (max-width: $tablet) {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: $phone) {
+      gap: 38px;
+      padding-top: 24px;
+    }
+  }
+
+  .lead-story {
+    display: block;
+
+    h1 {
+      max-width: 880px;
+      margin: 0;
+      font-size: clamp(44px, 4.5vw, 74px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+
+      @media (max-width: $phone) {
+        font-size: 40px;
+      }
+    }
+  }
+
+  .lead-image {
+    aspect-ratio: 1.53 / 1;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: var(--blue-soft);
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (max-width: $phone) {
+      aspect-ratio: 1.1 / 1;
+    }
+  }
+
+  .image-credit {
+    margin: -12px 0 16px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .lead-dek {
+    max-width: 880px;
+    margin: 16px 0 0;
+    color: var(--green-dek);
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 1.8vw, 28px);
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .story-rail {
+    align-self: start;
+    border-top: 1px solid var(--ink);
+  }
+
+  .rail-heading {
+    @include label;
+    padding: 14px 0 10px;
+    color: var(--green-text);
+  }
+
+  .rail-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 118px;
+    gap: 22px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+
+    &:hover h2 {
+      text-decoration: underline;
+      text-decoration-color: var(--lime);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    h2 {
+      margin: 10px 0 18px;
+      font-size: clamp(22px, 2vw, 31px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    img {
+      width: 118px;
+      height: 104px;
+      align-self: center;
+    }
+
+    @media (max-width: $phone) {
+      grid-template-columns: 1fr 94px;
+
+      img {
+        width: 94px;
+        height: 88px;
+      }
+    }
+  }
+
+  .rail-eyebrow,
+  .rail-byline {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .rail-eyebrow {
+    color: var(--green-text);
+  }
+
+  .rail-byline {
+    color: var(--muted);
+  }
+
+  // City Hall series block
+  .city-hall-section {
+    display: grid;
+    grid-template-columns: 0.75fr 1.65fr;
+    gap: 72px;
+    background: var(--lime-soft);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    @include full-bleed-padding(84px);
+
+    @media (max-width: $tablet) {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  .section-intro > p:last-child {
+    max-width: 360px;
+    color: var(--muted-strong);
+    font-family: var(--font-serif);
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  .city-hall-grid {
+    border-top: 1px solid var(--ink);
+  }
+
+  .city-hall-card {
+    display: block;
+    padding: 34px 0;
+    border-bottom: 1px solid #86917e;
+
+    &:hover h3 {
+      text-decoration: underline;
+      text-decoration-color: var(--lime);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    h3 {
+      margin: 0 0 9px;
+      font-size: clamp(28px, 2.8vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted-strong);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+  }
+
+  // More stories grid
+  .more-section {
+    padding: 84px 0 96px;
+    @include page-width;
+  }
+
+  .section-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+
+    h2 {
+      margin-bottom: 0;
+    }
+
+    > a {
+      padding-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: $phone) {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+    }
+  }
+
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    padding-top: 28px;
+
+    @media (max-width: $phone) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .more-card {
+    padding-right: 28px;
+    border-right: 1px solid var(--rule);
+
+    &:last-child {
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    > img {
+      width: 100%;
+      aspect-ratio: 1.35 / 1;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: clamp(27px, 2.5vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: $phone) {
+      padding: 0 0 28px;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+
+  // Newsletter card
+  .newsletter-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 385px;
+    margin-bottom: 96px;
+    overflow: hidden;
+    background: var(--mint);
+    border: 1px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    @include page-width;
+
+    @media (max-width: $newsletter-stack) {
+      grid-template-columns: 1fr;
+      margin-bottom: 64px;
+    }
+  }
+
+  .newsletter-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 310px;
+    padding: 52px clamp(36px, 7vw, 110px);
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(48px, 5.5vw, 78px);
+    }
+
+    > p {
+      max-width: 650px;
+      margin: 0 0 28px;
+      color: var(--mint-text);
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2vw, 28px);
+      line-height: 1.3;
+    }
+
+    @media (max-width: $newsletter-stack) {
+      min-height: 0;
+      padding: 46px 28px;
+    }
+  }
+
+  .newsletter-logo {
+    align-self: center;
+    justify-self: start;
+    width: 385px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: none;
+
+    @media (max-width: $newsletter-stack) {
+      justify-self: center;
+      width: min(78vw, 320px);
+      margin: -20px 0 22px;
+    }
+  }
+
+  .newsletter-button,
+  .editorial-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 280px;
+    padding: 15px 18px;
+    background: var(--lime);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .newsletter-button {
+    min-width: 245px;
+    background: var(--button-blue);
+    color: var(--white);
+  }
+
+  // Section with no stories yet
+  &.home-empty {
+    min-height: 60vh;
+    @include full-bleed-padding(100px);
+
+    > p:not(.section-kicker) {
+      margin-bottom: 28px;
+      font-size: 20px;
+    }
+  }
+}
