@@ -38,9 +38,9 @@ const DatasetSearch = () => {
   })
 
   return (
-    <section className="dataset-search" aria-labelledby="dataset-search-title">
+    <section id="every-dataset" className="dataset-search" aria-labelledby="dataset-search-title">
       <h2 id="dataset-search-title">Every city dataset</h2>
-      <p className="data-dek">Search everything San Francisco publishes, including what we haven't charted yet.</p>
+      <p className="data-dek">Search everything San Francisco publishes. Each name opens the city's full table, including lists and maps we haven't charted.</p>
       <input
         type="search"
         value={text}

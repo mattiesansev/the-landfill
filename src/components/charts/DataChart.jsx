@@ -50,7 +50,7 @@ const Loading = () => {
     const timer = setTimeout(() => setSlow(true), 5000)
     return () => clearTimeout(timer)
   }, [])
-  return <div className="data-chart-message">{slow ? "Still loading. Large datasets can take up to 30 seconds." : "Loading from data.sf.gov…"}</div>
+  return <div className="data-chart-message">{slow ? "Still loading. The largest datasets can take a minute or two." : "Loading from data.sf.gov…"}</div>
 }
 
 const DataTable = ({ data, view }) => {
@@ -71,11 +71,14 @@ const DataTable = ({ data, view }) => {
           {rows.map((r) => (
             <tr key={isRank ? r.label : r.t}>
               <th scope="row">{isRank ? r.label : `${periodLabel(r.t, bucket)}${r.partial ? " so far" : ""}`}</th>
-              {keys.map((k) => <td key={k}>{r.gap ? "No data" : formatValue(r[k], view.unit)}</td>)}
+              {keys.map((k) => <td key={k}>{r.gap ? "No data" : formatValue(r[k], view.unit, { exact: true })}</td>)}
             </tr>
           ))}
         </tbody>
       </table>
+      {isRank && rows.length >= view.limit && (
+        <div className="data-chart-cut">Lists the top {rows.length.toLocaleString("en-US")}. The rest are in the city's records.</div>
+      )}
     </div>
   )
 }
@@ -132,7 +135,7 @@ const DataChart = ({ source: sourceId, view: viewId, switcher = true, title, sto
           <>
             <div className="data-chart-takeaway">{takeaway(data, view)}</div>
             {period && <div className="data-chart-period">{period}</div>}
-            {showTable ? <DataTable data={data} view={view} /> : view.kind === "rank" ? <RankChart data={data} view={view} /> : <TimeChart data={data} view={view} />}
+            {showTable ? <DataTable data={data} view={view} /> : view.kind === "rank" ? <RankChart data={data} view={view} onShowAll={() => setShowTable(true)} /> : <TimeChart data={data} view={view} />}
           </>
         )}
       </div>
@@ -140,11 +143,13 @@ const DataChart = ({ source: sourceId, view: viewId, switcher = true, title, sto
       <figcaption>
         {source.note && <div>{source.note}</div>}
         <div className="data-chart-source">
-          <a href={datasetUrl(view.dataset ?? source.dataset)} target="_blank" rel="noopener noreferrer">{source.agency}</a>
+          <span>{source.agency}</span>
           <span>{updated ? `Updated ${formatDate(updated)}` : `Refreshes: ${source.updates.toLowerCase()}`}</span>
           {ready && view.kind !== "stat" && (
             <button type="button" aria-pressed={showTable} onClick={() => setShowTable((on) => !on)}>{showTable ? "Show chart" : "Show table"}</button>
           )}
+          <a href={datasetUrl(view.dataset ?? source.dataset)} target="_blank" rel="noopener noreferrer">All city records</a>
+          {source.cityChart && <a href={source.cityChart} target="_blank" rel="noopener noreferrer">City's version</a>}
         </div>
         {related.length > 0 && (
           <div className="data-chart-stories">

@@ -152,7 +152,7 @@ $phone: 620px;
   }
 
   .data-chart-table {
-    max-height: 274px;
+    max-height: min(70vh, 560px);
     margin-top: 14px;
     overflow: auto;
 
@@ -183,6 +183,12 @@ $phone: 620px;
       top: 0;
       background: var(--white);
     }
+  }
+
+  .data-chart-cut {
+    padding: 10px 0;
+    color: var(--muted);
+    font-size: 13px;
   }
 
   figcaption {
@@ -276,8 +282,14 @@ $phone: 620px;
 
   .rank-chart-more {
     margin-top: 6px;
-    color: var(--muted);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green-strong);
     font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
   }
 }
 
@@ -345,6 +357,7 @@ $phone: 620px;
   }
 
   .data-jump button,
+  .data-more,
   .dataset-search button {
     padding: 8px 14px;
     border: 1px solid var(--green-strong);
@@ -357,29 +370,53 @@ $phone: 620px;
   }
 
   // Keeps targets clear of the sticky site header.
+  .data-part,
   .data-section,
-  .data-grid-item {
+  .data-grid-item,
+  .dataset-search {
     scroll-margin-top: 100px;
   }
 
-  .data-section {
-    padding: 26px 0 32px;
+  .data-more {
+    margin-top: 32px;
+  }
+
+  .data-part {
+    margin-bottom: 72px;
+    padding-top: 26px;
     border-top: 2px solid var(--ink);
 
     > h2 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 3.4vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    > .data-dek {
+      margin-bottom: 32px;
+    }
+  }
+
+  .data-section {
+    padding: 20px 0;
+    border-top: 1px solid var(--ink);
+
+    > h3 {
       margin: 0;
     }
 
-    > h2 button {
+    > h3 button {
       display: flex;
       align-items: center;
       gap: 18px;
       width: 100%;
-      padding: 0 0 8px;
+      padding: 0;
       border: 0;
       background: none;
       color: inherit;
-      font-size: clamp(28px, 3vw, 44px);
+      font-size: clamp(22px, 2vw, 30px);
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -467,7 +504,7 @@ $phone: 620px;
   .data-reports {
     margin-top: 44px;
 
-    h3 {
+    h4 {
       margin: 0 0 4px;
       font-size: 22px;
       line-height: 1.2;

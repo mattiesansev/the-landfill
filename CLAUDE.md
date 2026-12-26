@@ -60,17 +60,21 @@ import DataChart from "../../components/charts/DataChart"
 
 `source` and `view` are ids from `src/data/sources.js`. `title` overrides the heading.
 
-**Add a source:** add an entry to `SOURCES` (the file's header explains each field) using the `overTime`, `ranking`, `scorecard`, `flags` or `total` helpers. Put the most useful view first. Then run `npm run check:data my-source-id`, which runs it against live data and prints the summary sentence readers will see. Check that sentence by hand.
+**Add a source:** add an entry to `ourCharts.js`, or to `sources.js` if it needs more settings (its header explains each field), using the `overTime`, `ranking`, `scorecard`, `flags` or `total` helpers. Put the most useful view first. Then run `npm run check:data my-source-id`, which runs it against live data and prints the summary sentence readers will see. Check that sentence by hand.
 
 - Read the dataset's description on data.sf.gov before writing a `note`. Don't explain a jump or gap unless the city does.
 - Look for duplicate rows, missing months and changes in how things are counted. Use `missing` for blank periods and `compare: false` when a before-and-after comparison would mislead.
 - Don't hardcode the current year. Use `LAST_FY`, `THIS_FY` or `latest`.
+- `/data` has two parts. A source goes under "Charted by us" unless `CITY_CHARTS` links it to a city page with a chart or interactive tool. Check sf.gov and the department's own site first.
+- If the city's description says a dataset has known errors, don't chart it.
 - Reports that are only PDFs or dashboards go in `REPORTS` until their data is available.
 - Chart colors are `--chart-1` to `--chart-4` in `_tokens.scss`, used in order. Styles are in `src/styles/_data.scss`.
 
 | File | Purpose |
 |------|---------|
-| `src/data/sources.js` | List of sources, their queries and views |
+| `src/data/sources.js` | List of sources, and `CITY_CHARTS` (which ones the city also charts) |
+| `src/data/ourCharts.js` | More sources, one compact entry each |
+| `src/data/views.js` | Helpers that build queries and views |
 | `src/data/soda.js` | Fetching, caching, shaping rows, summary sentences |
 | `src/components/charts/DataChart.jsx` | The shared chart card |
 | `src/pages/DataLibrary.jsx`, `DatasetSearch.jsx` | The page and the search of all city datasets |

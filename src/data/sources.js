@@ -18,7 +18,10 @@
 //   stories   optional: slugs of related articles from src/content/articles.js
 //   views     1 or 2 charts; the first is the one shown by default
 //
-// View: build these with the helpers below (overTime, ranking, scorecard, total).
+// View: build these with the helpers in views.js (overTime, ranking, scorecard, total).
+
+import { LAST_FY, THIS_FY, flags, overTime, ranking, scorecard, SCORECARDS, total } from "./views.js"
+import { OUR_CHARTS } from "./ourCharts.js"
 
 export const CATEGORIES = [
   { id: "police", label: "Police & courts", dek: "Crime reports, police stops, prosecutions and jail." },
@@ -28,124 +31,11 @@ export const CATEGORIES = [
   { id: "streets", label: "Streets & services", dek: "Transit, traffic safety, 311 requests and parks." },
 ]
 
-/* ---------- Helpers ---------- */
-
-const TRUNC = { week: "date_trunc_ymd", month: "date_trunc_ym", quarter: "date_trunc_ym", year: "date_trunc_y" }
-
-const and = (...parts) => parts.filter(Boolean).join(" AND ") || undefined
-
-/** YYYY-MM-DD, one year before today. */
-export const yearAgo = () => {
-  const d = new Date()
-  d.setFullYear(d.getFullYear() - 1)
-  return d.toISOString().slice(0, 10)
-}
-
-// The city's fiscal year ends June 30 and is named for the year it ends in.
-const today = new Date()
-const THIS_FY = today.getFullYear() + (today.getMonth() >= 6 ? 1 : 0)
-const LAST_FY = THIS_FY - 1 // the most recent one that has ended
-
-/**
- * A chart over time.
- *   date    date column
- *   value   what to add up in each period; defaults to counting rows
- *   by      column that splits the total into series; `series` names them in order
- *   bucket  "week" | "month" | "quarter" | "year"
- *   mark    "line" | "columns" (stacked when there is more than one series)
- *   missing column that is blank when the city has no number for a period, so the chart shows a gap
- *   compare false when the city changed how it counts, so before-and-after comparisons would mislead
- *   complete true for one-time counts, so the current year isn't marked "so far"
- *   measure "sum" for things that add up (cases), "level" for things that don't (a rate, a population)
- */
-const overTime = ({ label, date, value = "count(*)", by, series, bucket = "month", mark = "line", measure = "sum", since, where, dataset, unit, noun, xExpr, missing, complete, compare = true }) => ({
-  id: "trend",
-  kind: "time",
-  label: label ?? "Over time",
-  dataset, series, bucket, mark, measure, unit, noun, complete, compare,
-  // Datasets the city has already grouped by period only carry its first day.
-  grouped: xExpr === date,
-  query: () => ({
-    $select: [`${xExpr ?? `${TRUNC[bucket]}(${date})`} AS x`, by && `${by} AS s`, `${value} AS y`, `max(${date}) AS last`, missing && `sum(case(${missing} IS NULL, 1, true, 0)) AS missing`].filter(Boolean).join(", "),
-    $where: and(`${date} IS NOT NULL`, since && `${date} >= '${since}'`, where),
-    $group: by ? "x, s" : "x",
-    $order: "x",
-    $limit: 5000,
-  }),
-})
-
-/**
- * The biggest groups, as horizontal bars.
- *   by       column to group on
- *   date     with `date`, only counts the past 12 months (or everything after `since`)
- *   latest   column holding a fiscal or roll year; only the newest year in the data is charted
- *   aliases  merges labels the city spells more than one way: { "Old name": "Name" }
- *   share    false when the values can't be added up (averages, medians)
- */
-const ranking = ({ id = "ranking", label, by, value = "count(*)", date, since, where, dataset, unit, noun, aliases, share = true, order = "DESC", period, limit = 1000, clean, latest, topWord }) => ({
-  id,
-  kind: "rank",
-  label,
-  dataset, unit, noun, aliases, share, period, clean, order, topWord, latest: Boolean(latest),
-  since: date ? () => since ?? yearAgo() : undefined,
-  query: () => ({
-    $select: `${by} AS s, ${value} AS y${latest ? `, ${latest} AS p` : ""}`,
-    $where: and(`${by} IS NOT NULL`, date && `${date} >= '${since ?? yearAgo()}'`, latest && `${latest} >= '${LAST_FY - 2}'`, where),
-    $group: latest ? "s, p" : "s",
-    $order: latest ? `p DESC, y ${order}` : `y ${order}`,
-    $limit: limit,
-  }),
-})
-
-/** Bars built from true/false columns, such as the reasons listed on an eviction notice. */
-const flags = ({ id, label, columns, date, noun }) => ({
-  id,
-  kind: "rank",
-  label,
-  noun,
-  // One notice can list several reasons, so shares wouldn't add up to 100%.
-  share: false,
-  columns,
-  since: yearAgo,
-  query: () => ({
-    $select: Object.keys(columns).map((c) => `sum(case(${c}, 1, true, 0)) AS ${c}`).join(", "),
-    $where: `${date} >= '${yearAgo()}'`,
-  }),
-})
-
-/** One current number. */
-const total = ({ label, noun, value = "count(*)", dataset }) => ({
-  id: "now",
-  kind: "stat",
-  label,
-  noun,
-  dataset,
-  query: () => ({ $select: `${value} AS y, max(data_as_of) AS last` }),
-})
-
-// The Controller's scorecards: monthly results that departments report on themselves.
-// They hold the numbers behind many of the city's embedded dashboards.
-const SCORECARDS = "kc49-udxn"
-const scorecard = ({ code, unit, noun, measure = "level", bucket = "month", since, value = "avg(actual)", by, series, mark = "line", where, complete, compare }) => {
-  const monthly = {
-    ...overTime({
-      label: bucket === "month" ? "By month" : "Over time",
-      date: "calendar_month", bucket, mark, measure, unit, noun, value, by, series, since, complete, compare, xExpr: "calendar_month",
-      where: and(`measure_code = '${code}'`, "actual IS NOT NULL", where),
-    }),
-  }
-  if (bucket !== "month") return [monthly]
-  return [
-    monthly,
-    { ...monthly, id: "yearly", label: "By year", mark: "columns", rollup: "year" },
-  ]
-}
-
 const report = (name, updates, url) => ({ name, updates, url })
 
 /* ---------- Sources ---------- */
 
-export const SOURCES = [
+const CORE_SOURCES = [
   /* Police & courts */
   {
     id: "police-incidents",
@@ -610,7 +500,7 @@ export const SOURCES = [
     note: "Includes transfers such as debt and tax payments, not only purchases.",
     views: [
       ranking({ id: "departments", label: "By department", by: "department", value: "sum(vouchers_paid)", where: `fiscal_year = '${LAST_FY}'`, unit: "usd", clean: "deptcode", period: `Fiscal year ${LAST_FY}`, noun: "paid" }),
-      ranking({ id: "vendors", label: "By vendor", by: "vendor", value: "sum(vouchers_paid)", where: `fiscal_year = '${LAST_FY}'`, unit: "usd", share: false, limit: 10, period: `Fiscal year ${LAST_FY}`, noun: "paid" }),
+      ranking({ id: "vendors", label: "By vendor", by: "vendor", value: "sum(vouchers_paid)", where: `fiscal_year = '${LAST_FY}'`, unit: "usd", share: false, period: `Fiscal year ${LAST_FY}`, noun: "paid" }),
     ],
   },
   {
@@ -842,6 +732,51 @@ export const SOURCES = [
     views: scorecard({ code: "380", noun: "tons per workday" }),
   },
 ]
+
+// Sources the city also charts, and where. /data shows these apart from the rest.
+// Only add one after opening the city's page and finding a chart or interactive tool there.
+const CITY_CHARTS = {
+  "police-stops": "https://www.sanfranciscopolice.org/sfpd-stop-data-dashboards",
+  "police-force-2016": "https://www.sanfranciscopolice.org/your-sfpd/published-reports/use-force-data-dashboards",
+  "crime-victims": "https://www.sanfranciscopolice.org/your-sfpd/published-reports/sfpd-victim-and-suspect-demographic-data-dashboards",
+  "hate-crimes": "https://www.sanfranciscopolice.org/your-sfpd/published-reports/sfpd-victim-and-suspect-demographic-data-dashboards",
+  "homes-built": "https://sfplanning.org/san-francisco-housing-dashboard",
+  "housing-pipeline": "https://sfplanning.org/san-francisco-housing-dashboard",
+  "city-budget": "https://openbook.sfgov.org/",
+  "budgeted-jobs": "https://openbook.sfgov.org/",
+  "employee-pay": "https://openbook.sfgov.org/",
+  "vendor-payments": "https://openbook.sfgov.org/",
+  "contracts": "https://openbook.sfgov.org/",
+  "police-incidents": "https://www.sanfranciscopolice.org/stay-safe/crime-data/crime-dashboard",
+  "violent-crime": "https://www.sf.gov/data--reported-offenses",
+  "property-crime": "https://www.sf.gov/data--reported-offenses",
+  "police-response": "https://www.sf.gov/data--response-priority-calls",
+  "da-arrests": "https://sfdistrictattorney.org/policy/data-dashboards/",
+  "da-cases": "https://sfdistrictattorney.org/policy/data-dashboards/",
+  "da-resolutions": "https://sfdistrictattorney.org/policy/data-dashboards/",
+  "jail-population": "https://www.sf.gov/data--county-jail-population",
+  "overdose-deaths": "https://www.sf.gov/data--preliminary-unintentional-drug-overdose-deaths",
+  "overdose-calls": "https://www.sf.gov/data--overdose-related-911-calls",
+  "homeless-count": "https://www.sf.gov/data--homeless-population",
+  "shelter-occupancy": "https://www.sf.gov/data--shelter-and-crisis-interventions",
+  "shelter-waitlist": "https://www.sf.gov/data--check-your-position-adult-shelter-waitlist",
+  "substance-use-services": "https://www.sf.gov/data--substance-use-treatment",
+  "mental-health-services": "https://www.sf.gov/data--mental-health-treatment",
+  "calfresh": "https://www.sf.gov/data--calfresh-active-caseload",
+  "nonprofit-spending": "https://www.sf.gov/data--san-francisco-nonprofit-contracts-and-spending",
+  "office-vacancy": "https://www.sf.gov/data--office-vacancy-rate",
+  "unemployment": "https://www.sf.gov/data--unemployment-rate",
+  "311-requests": "https://www.sf.gov/data--311-service-requests-intake-channel",
+  "muni-ridership": "https://www.sf.gov/data--muni-ridership",
+  "traffic-deaths": "https://www.sf.gov/data--traffic-fatalities",
+  "ambulance-response": "https://www.sf.gov/data--ambulance-response-life-threatening-emergencies",
+  "park-scores": "https://www.sf.gov/data--park-maintenance-evaluation-citywide-park-scores",
+  "street-cleaning": "https://www.sf.gov/data--street-and-sidewalk-cleaning-response",
+  "landfill-trash": "https://www.sf.gov/data--trash-primary-landfill",
+  "pavement": "https://www.sf.gov/data--pavement-condition-index-pci",
+}
+
+export const SOURCES = [...CORE_SOURCES, ...OUR_CHARTS].map((s) => ({ ...s, cityChart: CITY_CHARTS[s.id] }))
 
 // Published as PDFs, web pages or dashboards with no open data feed, so there is
 // nothing for a chart to read. Move one into SOURCES once its data is available.

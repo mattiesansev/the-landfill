@@ -33,7 +33,7 @@ export const fetchRows = (dataset, query) => {
   const cached = readCache(url)
   if (cached) return Promise.resolve(cached)
   if (!inFlight.has(url)) {
-    const request = fetch(url, { signal: AbortSignal.timeout?.(45000) })
+    const request = fetch(url, { signal: AbortSignal.timeout?.(120000) })
       .then(async (res) => {
         if (!res.ok) throw new Error(`data.sf.gov answered ${res.status}: ${(await res.text()).slice(0, 200)}`)
         const value = { rows: await res.json(), updated: res.headers.get("Last-Modified") }
@@ -159,6 +159,10 @@ const sentence = (s) => (s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowe
 
 const CLEAN = {
   sentence,
+  // "support" -> "Support"
+  capital: (s) => s.charAt(0).toUpperCase() + s.slice(1),
+  // Some department names are typed twice: "Port,Port" -> "Port"
+  once: (s) => [...new Set(s.split(",").map((part) => part.trim()))].join(", "),
   // "DPH Public Health" -> "Public Health"
   deptcode: (s) => s.replace(/^[A-Z]{3} /, ""),
 }
@@ -198,8 +202,9 @@ const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFra
 const plain = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 })
 const oneDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 })
 
-export const formatValue = (v, unit, { short = false } = {}) => {
+export const formatValue = (v, unit, { short = false, exact = false } = {}) => {
   if (v == null) return "–"
+  if (exact && unit === "usd") return `$${plain.format(v)}`
   if (unit === "usd") return `$${Math.abs(v) >= 10000 || short ? compact.format(v) : plain.format(v)}`
   if (unit === "percent") return `${oneDecimal.format(v * 100)}%`
   if (unit === "percent100") return `${oneDecimal.format(v)}%`
