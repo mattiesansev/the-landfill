@@ -42,6 +42,9 @@ export const SERIES = {
  * @property {boolean} [featured]  Leads the homepage (and its section page)
  * @property {boolean} [listed]    false = has a route but doesn't appear on the homepage
  * @property {Array<{name: string}>} authors
+ * @property {{graphics?: Array<{name: string}>, production?: Array<{name: string}>}} [credits]
+ *           People who made graphics or built the page, shown in one line at the end of the
+ *           article (not on the homepage). Authors don't need a credit for their own story.
  * @property {string} [cover]      Image URL or import (required if listed)
  * @property {string} [coverCredit] Photo credit, only if the article already credits the image
  * @property {"cover"|"contain"} [coverFit]
@@ -54,6 +57,18 @@ export const SERIES = {
 
 /** @type {Article[]} */
 export const articles = [
+  {
+    // Unlisted draft: reachable only by URL. public/_headers also blocks indexing,
+    // so update the path there if this slug changes.
+    slug: "saek-2026-draft-7q4m",
+    title: "SFPD faces scrutiny over sexual assault cases, promise reforms",
+    section: "politics",
+    listed: false,
+    authors: [authors.destiny],
+    // Nick made the charts and the page.
+    credits: { graphics: [authors.nick], production: [authors.nick] },
+    component: lazy(() => import("../pages/posts/SaekReport")),
+  },
   {
     slug: "how-board-works",
     title: "How the Board of Supervisors Works",
