@@ -4,8 +4,10 @@
 import { fetchRows } from "./soda.js"
 import { yearAgo } from "./views.js"
 
-export const SAVED_URL = "https://raw.githubusercontent.com/mattiesansev/the-landfill/city-data"
-const MAX_AGE = 3 * 24 * 60 * 60 * 1000 // a couple of missed days are fine; after that, go live
+// jsDelivr serves files from public GitHub repos. GitHub's own file host turns away bursts of requests.
+// It can take up to 12 hours to notice a new copy, so charts may be about a day and a half behind.
+const SAVED_URL = "https://cdn.jsdelivr.net/gh/mattiesansev/the-landfill@city-data"
+const MAX_AGE = 4 * 24 * 60 * 60 * 1000 // a missed day or two is fine; after that, go live
 
 /** The city's own list of its datasets, in the same shape as a source so it is saved too. */
 export const INVENTORY = {
@@ -38,7 +40,9 @@ const files = new Map()
 
 const readFile = (id) => {
   if (!files.has(id)) {
-    const request = fetch(`${SAVED_URL}/${id}.json`, { signal: AbortSignal.timeout?.(10000) })
+    // Browsers would keep the file for a week; the date makes them ask again each day.
+    const today = new Date().toISOString().slice(0, 10)
+    const request = fetch(`${SAVED_URL}/${id}.json?d=${today}`, { signal: AbortSignal.timeout?.(10000) })
       .then((res) => (res.ok ? res.json() : null))
       .catch(() => {
         files.delete(id) // let a retry ask again

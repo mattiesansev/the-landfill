@@ -47,7 +47,7 @@ Optional fields:
 
 ## Data Library (`/data`) and Shared Charts
 
-`/data` charts San Francisco's public datasets, grouped into expandable sections. Everything on it is generated from `src/data/sources.js`. Charts read a copy of the city's data saved once a day by a GitHub Action (`.github/workflows/save-city-data.yml`) to the `city-data` branch, so they stay current without a rebuild. If the copy is missing, over 3 days old, or was made with a different query, the chart asks data.sf.gov directly. Never edit `city-data` by hand; it is replaced on every run. Pushing a change under `src/data/` also runs the Action, so new charts get a copy within minutes.
+`/data` charts San Francisco's public datasets, grouped into expandable sections. Everything on it is generated from `src/data/sources.js`. Charts read a copy of the city's data saved once a day by a GitHub Action (`.github/workflows/save-city-data.yml`) to the `city-data` branch, so they stay current without a rebuild. jsDelivr serves the files, which can add up to 12 hours. If the copy is missing, over 4 days old, or was made with a different query, the chart asks data.sf.gov directly. Never edit `city-data` by hand; it is replaced on every run. Pushing a change under `src/data/` also runs the Action, so new charts get a copy within minutes.
 
 **Use a chart in an article:**
 
