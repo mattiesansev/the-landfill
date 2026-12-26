@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "
 import Home from "./pages/Home"
 import Footer from "./components/Footer"
 import TitleRow from "./components/TitleRow"
+import ArticleCredits from "./components/ArticleCredits"
 import Contact from "./pages/Contact"
 import { articles, getSectionLabel } from "./content/articles"
 import "./style.scss"
@@ -27,6 +28,7 @@ const ArticleRoute = ({ article, Page }) => {
     <div className="article-page">
       <div className="article-category">{category}</div>
       <Page />
+      <ArticleCredits credits={article.credits} />
     </div>
   )
 }

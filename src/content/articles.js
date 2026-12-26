@@ -42,6 +42,9 @@ export const SERIES = {
  * @property {boolean} [featured]  Leads the homepage (and its section page)
  * @property {boolean} [listed]    false = has a route but doesn't appear on the homepage
  * @property {Array<{name: string}>} authors
+ * @property {{graphics?: Array<{name: string}>, production?: Array<{name: string}>}} [credits]
+ *           People who made graphics or built the page, shown in one line at the end of the
+ *           article (not on the homepage). Authors don't need a credit for their own story.
  * @property {string} [cover]      Image URL or import (required if listed)
  * @property {string} [coverCredit] Photo credit, only if the article already credits the image
  * @property {"cover"|"contain"} [coverFit]
