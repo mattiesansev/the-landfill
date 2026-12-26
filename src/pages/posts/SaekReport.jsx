@@ -18,10 +18,6 @@ const ARRESTS_CSV = csvHref([
 const ALL_YEARS = {
   label: "All years", part: sum(CHARGES_BY_YEAR, "part"), total: sum(CHARGES_BY_YEAR, "total"),
 };
-const CHARGES_CSV = csvHref([
-  "Year of incident,Rape kits,Charges filed,Charge rate",
-  ...[...CHARGES_BY_YEAR, ALL_YEARS].map((r) => [r.label, r.total, r.part, rate(r.part, r.total)].join(",")),
-]);
 
 const RateRow = ({ row }) => (
   <tr>
@@ -30,13 +26,15 @@ const RateRow = ({ row }) => (
   </tr>
 );
 
+// Without a csv, the caption points readers straight to the agencies' raw data.
 const KitCaption = ({ note, csv, csvName }) => (
   <figcaption>
     {note}{" "}
-    <a href={csv} download={csvName}>
-      Download the data (CSV)
-    </a>
-    . Sources:{" "}
+    {csv ? (
+      <>
+        <a href={csv} download={csvName}>Download the data (CSV)</a>. Sources:{" "}
+      </>
+    ) : "Raw data: "}
     <a href="https://www.sanfranciscopolice.org/sexual-assault-evidence-kit-saek-reports" target="_blank" rel="noopener noreferrer">
       SFPD evidence kit reports
     </a>
@@ -206,11 +204,7 @@ const SaekReport = () => {
               <RateRow row={ALL_YEARS} />
             </tfoot>
           </table>
-          <KitCaption
-            note="Some kits have more than one charge record."
-            csv={CHARGES_CSV}
-            csvName="sf-rape-kit-charges-2020-2025.csv"
-          />
+          <KitCaption note="Our analysis, matching the two sources by case number. Some kits have more than one charge record." />
         </figure>
         <p>
           Based on the state definition of probable cause, more cases should be reaching the District
