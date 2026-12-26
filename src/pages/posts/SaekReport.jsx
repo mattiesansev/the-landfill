@@ -49,7 +49,7 @@ const SaekReport = () => {
       <RoundupArticleLayout
         title="SFPD faces scrutiny over sexual assault cases, promise reforms"
         subtitle="An analysis by the Bay Area Data Dump found 8% of cases from 2020 - 2025 led to an arrest."
-        authors={[authors.destiny, authors.nick]}
+        authors={[authors.destiny]}
       >
         <p>
           This past summer, the San Francisco Standard{" "}

@@ -61,7 +61,7 @@ export const articles = [
     title: "SFPD faces scrutiny over sexual assault cases, promise reforms",
     section: "politics",
     listed: false,
-    authors: [authors.destiny, authors.nick],
+    authors: [authors.destiny],
     component: lazy(() => import("../pages/posts/SaekReport")),
   },
   {
