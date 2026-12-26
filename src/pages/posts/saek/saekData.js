@@ -32,3 +32,14 @@ export const FLOW = {
     { id: "inactive", label: "Inactive", value: 132, color: "#8a8f98" },
   ],
 };
+
+// Kits received and arrests by year of incident. Copied from the team's Datawrapper
+// chart (datawrapper.dwcdn.net/T2tFB/3/). The chart and its CSV download both use this.
+export const ARRESTS_BY_YEAR = [
+  { label: "2020", part: 20, total: 180 },
+  { label: "2021", part: 13, total: 251 },
+  { label: "2022", part: 21, total: 296 },
+  { label: "2023", part: 20, total: 299 },
+  { label: "2024", part: 29, total: 308 },
+  { label: "2025", part: 35, total: 333 },
+];

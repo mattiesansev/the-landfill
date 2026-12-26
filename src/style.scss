@@ -2756,6 +2756,60 @@ $hbw-mobile: 770px;
     figcaption { font-size: 14px; line-height: 1.5; color: var(--muted-strong); }
   }
 
+  // Lines up with the paragraphs instead of using the full article width.
+  .saek-figure--text-width {
+    margin-left: 10%;
+    margin-right: 10%;
+    @media (max-width: 850px) { margin-left: 4px; margin-right: 4px; }
+  }
+
+  .part-bars {
+    width: 100%;
+    margin: 20px 0 16px;
+    border-collapse: collapse;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+
+    // The figure heading already says this on screen.
+    caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    th, td { padding: 6px 0 6px 16px; text-align: right; white-space: nowrap; }
+    th:first-child { padding-left: 0; text-align: left; }
+    thead th { font-size: 14px; font-weight: 400; color: var(--muted-strong); }
+    tbody th { font-weight: 400; }
+    .part-bars-rate { font-weight: 700; }
+
+    .part-bars-plot { width: 100%; }
+    .part-bars-track { position: relative; }
+    .part-bars-total, .part-bars-part { border-radius: 0 4px 4px 0; }
+    .part-bars-total { height: 24px; background: var(--total); }
+    .part-bars-part {
+      position: absolute;
+      top: 50%;
+      height: 12px;
+      transform: translateY(-50%);
+      background: var(--part);
+    }
+
+    .part-bars-key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+    .part-bars-key--part { background: var(--part); }
+    .part-bars-key--total { background: var(--total); }
+
+    @media (max-width: 850px) {
+      font-size: 14px;
+      th, td { padding-left: 10px; }
+      thead th { font-size: 12px; }
+      .part-bars-key { width: 8px; height: 8px; margin-right: 4px; }
+    }
+  }
+
   .saek-scroll { overflow-x: auto; margin: 24px 0 12px; }
   .saek-chart { min-width: 800px; }
   svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }

@@ -2,9 +2,14 @@ import { useEffect } from "react";
 import { authors } from "../../authors/authors";
 import RoundupArticleLayout from "./monthlyRoundup/RoundupArticleLayout";
 import SaekSankey from "./saek/SaekSankey";
-import { TOTAL } from "./saek/saekData";
+import PartOfTotalBars from "./saek/PartOfTotalBars";
+import { ARRESTS_BY_YEAR, TOTAL } from "./saek/saekData";
 
 const DATAWRAPPER_ORIGIN = "https://datawrapper.dwcdn.net";
+
+const ARRESTS_CSV = `data:text/csv;charset=utf-8,${encodeURIComponent(
+  ["Year of incident,Arrests,Rape kits", ...ARRESTS_BY_YEAR.map((r) => `${r.label},${r.part},${r.total}`)].join("\n")
+)}`;
 
 const DatawrapperChart = ({ id, version, title, height }) => (
   <div className="saek-datawrapper">
@@ -153,7 +158,32 @@ const SaekReport = () => {
           decision. An analysis by the Bay Area Data Dump of actions taken by the District Attorney’s
           office shows an 8% arrest rate for cases related to rape kits between 2020 and 2025.
         </p>
-        <DatawrapperChart id="T2tFB" version={3} title="Rape kits and arrests by year, 2020 to 2025" height={281} />
+        <figure className="saek-figure saek-figure--text-width">
+          <h2>About 8% of rape kits led to an arrest</h2>
+          <div className="saek-figure-dek">Kits received and arrests, by year of incident.</div>
+          <PartOfTotalBars
+            rows={ARRESTS_BY_YEAR}
+            caption="Arrests and rape kits by year of incident, 2020 to 2025"
+            rowHeading="Year"
+            partHeading="Arrests"
+            totalHeading="Kits"
+            rateHeading="Rate"
+          />
+          <figcaption>
+            <a href={ARRESTS_CSV} download="sf-rape-kit-arrests-2020-2025.csv">
+              Download the data (CSV)
+            </a>
+            . Sources:{" "}
+            <a href="https://www.sanfranciscopolice.org/sexual-assault-evidence-kit-saek-reports" target="_blank" rel="noopener noreferrer">
+              SFPD evidence kit reports
+            </a>
+            ;{" "}
+            <a href="https://data.sf.gov/d/czsm-3ei3" target="_blank" rel="noopener noreferrer">
+              District Attorney actions on arrests
+            </a>
+            .
+          </figcaption>
+        </figure>
         <p>
           Not all arrests end in charges being filed, with some cases being dismissed or needing
           further investigation. Overall, 5% of rape kits have ended in charges being filed by the

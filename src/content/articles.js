@@ -65,8 +65,8 @@ export const articles = [
     section: "politics",
     listed: false,
     authors: [authors.destiny],
-    // To confirm before publishing: who made the two Datawrapper charts. Nick made the
-    // Sankey chart and the page.
+    // To confirm before publishing: who made the Datawrapper table. Nick made the Sankey
+    // chart, the arrests bar chart and the page.
     credits: { graphics: [authors.nick], production: [authors.nick] },
     component: lazy(() => import("../pages/posts/SaekReport")),
   },
