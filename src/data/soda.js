@@ -170,11 +170,11 @@ const CLEAN = {
 const newestPeriod = (rows) => rows.reduce((max, r) => (r.p > max ? r.p : max), "")
 
 /** The time span a ranking covers, e.g. "Since Dec 25, 2025" or "2025 tax roll". */
-export const rankPeriod = (rows, view) => {
+export const rankPeriod = (rows, view, now = new Date()) => {
   if (view.latest) return view.period === "tax roll" ? `${newestPeriod(rows)} tax roll` : `Fiscal year ${newestPeriod(rows)}`
   if (view.period) return view.period
   if (!view.since) return null
-  const d = utc(view.since())
+  const d = utc(view.since(now))
   return `Since ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`
 }
 

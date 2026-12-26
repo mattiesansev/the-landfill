@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { getSource } from "../../data/sources"
-import { datasetUrl, fetchRows, formatValue, periodLabel, rankPeriod, shapeRank, shapeTime, takeaway } from "../../data/soda"
+import { fetchView } from "../../data/saved"
+import { datasetUrl, formatValue, periodLabel, rankPeriod, shapeRank, shapeTime, takeaway } from "../../data/soda"
 import { articles } from "../../content/articles"
 import TimeChart, { seriesLabel } from "./TimeChart"
 import RankChart from "./RankChart"
@@ -25,12 +26,14 @@ const useChartData = (source, view, enabled) => {
     if (!enabled) return
     let current = true
     setState({ status: "loading" })
-    fetchRows(view.dataset ?? source.dataset, view.query())
-      .then(({ rows, updated }) => {
+    fetchView(source, view)
+      .then(({ rows, updated, savedAt }) => {
         if (!current) return
         if (view.kind === "stat") return setState({ status: "ready", view, updated, data: rows })
-        const data = view.kind === "rank" ? shapeRank(rows, view) : shapeTime(rows, view)
-        const period = view.kind === "rank" ? rankPeriod(rows, view) : null
+        // Judge what counts as unfinished by when the data was saved, not when it is read.
+        const asOf = new Date(savedAt)
+        const data = view.kind === "rank" ? shapeRank(rows, view) : shapeTime(rows, view, asOf)
+        const period = view.kind === "rank" ? rankPeriod(rows, view, asOf) : null
         setState({ status: data.length ? "ready" : "empty", view, updated, data, period })
       })
       .catch(() => current && setState({ status: "error" }))
@@ -50,7 +53,7 @@ const Loading = () => {
     const timer = setTimeout(() => setSlow(true), 5000)
     return () => clearTimeout(timer)
   }, [])
-  return <div className="data-chart-message">{slow ? "Still loading. The largest datasets can take a minute or two." : "Loading from data.sf.gov…"}</div>
+  return <div className="data-chart-message">{slow ? "Still loading. The largest datasets can take a minute or two." : "Loading…"}</div>
 }
 
 const DataTable = ({ data, view }) => {
@@ -87,7 +90,7 @@ const formatDate = (s) =>
   new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" })
 
 /**
- * A live chart of one city dataset, for the Data Library or inside an article:
+ * A chart of one city dataset, for the Data Library or inside an article:
  *   <DataChart source="evictions" />                             both views, with a switcher
  *   <DataChart source="evictions" view="reasons" switcher={false} />   just one
  * `source` and `view` are ids from src/data/sources.js.

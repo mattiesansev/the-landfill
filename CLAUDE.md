@@ -47,7 +47,7 @@ Optional fields:
 
 ## Data Library (`/data`) and Shared Charts
 
-`/data` charts San Francisco's public datasets, grouped into expandable sections. Everything on it is generated from `src/data/sources.js`. Charts query the city's open data API (data.sf.gov) in the reader's browser, so they stay current without a rebuild.
+`/data` charts San Francisco's public datasets, grouped into expandable sections. Everything on it is generated from `src/data/sources.js`. Charts read a copy of the city's data saved once a day by a GitHub Action (`.github/workflows/save-city-data.yml`) to the `city-data` branch, so they stay current without a rebuild. If the copy is missing, over 3 days old, or was made with a different query, the chart asks data.sf.gov directly. Never edit `city-data` by hand; it is replaced on every run. Pushing a change under `src/data/` also runs the Action, so new charts get a copy within minutes.
 
 **Use a chart in an article:**
 
@@ -76,6 +76,8 @@ import DataChart from "../../components/charts/DataChart"
 | `src/data/ourCharts.js` | More sources, one compact entry each |
 | `src/data/views.js` | Helpers that build queries and views |
 | `src/data/soda.js` | Fetching, caching, shaping rows, summary sentences |
+| `src/data/saved.js` | Reads the daily copy, or falls back to the city |
+| `scripts/save-city-data.mjs` | Makes the daily copy |
 | `src/components/charts/DataChart.jsx` | The shared chart card |
 | `src/pages/DataLibrary.jsx`, `DatasetSearch.jsx` | The page and the search of all city datasets |
 | `scripts/check-data-sources.mjs` | `npm run check:data` |

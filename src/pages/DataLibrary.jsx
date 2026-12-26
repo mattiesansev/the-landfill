@@ -115,7 +115,7 @@ const DataLibrary = () => {
       <header className="data-intro">
         <h1>San Francisco, charted</h1>
         <p className="data-dek">
-          {SOURCES.length} sets of public records, drawn straight from the city's open data. The charts update whenever the city does.
+          {SOURCES.length} sets of public records, drawn from the city's open data. The charts are refreshed once a day.
         </p>
         <div className="data-jump">
           <nav aria-label="Parts of this page">

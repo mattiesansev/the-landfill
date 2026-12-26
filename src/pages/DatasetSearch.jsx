@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react"
 import { SOURCES } from "../data/sources"
-import { datasetUrl, fetchRows } from "../data/soda"
+import { INVENTORY, fetchView } from "../data/saved"
+import { datasetUrl } from "../data/soda"
 
-// The city's own list of its datasets, refreshed daily.
-const INVENTORY = "y8fp-fbf5"
 const PAGE = 12
 
 const DatasetSearch = () => {
@@ -14,14 +13,7 @@ const DatasetSearch = () => {
   // The full list is small, so load it once and filter it here.
   useEffect(() => {
     let current = true
-    fetchRows(INVENTORY, {
-      // Some datasets are listed more than once, so group by id.
-      $select: "dataset_id, max(dataset_name) AS dataset_name, max(department_or_division) AS department, max(category) AS category, max(update_frequency) AS update_frequency, max(monthly_views::number) AS views",
-      $where: "publishing_status = 'Published' AND dataset_id IS NOT NULL",
-      $group: "dataset_id",
-      $order: "views DESC NULL LAST",
-      $limit: 5000,
-    })
+    fetchView(INVENTORY, INVENTORY.views[0])
       .then(({ rows }) => current && setState({ status: "ready", all: rows }))
       .catch(() => current && setState({ status: "error", all: [] }))
     return () => {

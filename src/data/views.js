@@ -4,9 +4,9 @@ const TRUNC = { week: "date_trunc_ymd", month: "date_trunc_ym", quarter: "date_t
 
 const and = (...parts) => parts.filter(Boolean).join(" AND ") || undefined
 
-/** YYYY-MM-DD, one year before today. */
-export const yearAgo = () => {
-  const d = new Date()
+/** YYYY-MM-DD, one year before today (or before `now`). */
+export const yearAgo = (now = new Date()) => {
+  const d = new Date(now)
   d.setFullYear(d.getFullYear() - 1)
   return d.toISOString().slice(0, 10)
 }
@@ -57,7 +57,7 @@ export const ranking = ({ id = "ranking", label, by, value = "count(*)", date, s
   kind: "rank",
   label,
   dataset, unit, noun, aliases, share, period, clean, order, topWord, latest: Boolean(latest), limit,
-  since: date ? () => since ?? yearAgo() : undefined,
+  since: date ? (now) => since ?? yearAgo(now) : undefined,
   query: () => ({
     $select: `${by} AS s, ${value} AS y${latest ? `, ${latest} AS p` : ""}`,
     $where: and(`${by} IS NOT NULL`, date && `${date} >= '${since ?? yearAgo()}'`, latest && `${latest} >= '${LAST_FY - 2}'`, where),
