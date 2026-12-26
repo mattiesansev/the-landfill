@@ -26,6 +26,7 @@ Every article is registered in one place: `src/content/articles.js`. Routes (`/p
 Optional fields:
 - `featured: true` makes this the lead story on the homepage. Keep exactly one article featured; remove the flag from the previous one.
 - `series: SERIES.CITY_HALL` puts it in the homepage's "City Hall, decoded" block instead of the main stream.
+- `credits: { graphics: [authors.nick], production: [authors.nick] }` credits people who made the charts, maps or images (`graphics`) or built the page (`production`) without listing them as authors. It shows as one line at the end of the article, never on the homepage. `authors` is only for people who wrote the piece. Don't credit authors for their own story, and don't add credits to older articles unless the person confirms them.
 - `coverCredit` is a photo credit, but only if the article itself already credits the image.
 - `coverFit: "contain"` / `coverPosition: "50% 15%"` control how the cover image is cropped.
 - `childRoutes: [{ path: ":date", component: lazy(...) }]` adds sub-pages under `/post/{slug}/`. Leave out `component` to reuse the article's own component.
