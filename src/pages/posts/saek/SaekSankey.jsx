@@ -1,14 +1,15 @@
-import { useState } from "react";
-import { FLOW, TOTAL } from "./saekData";
+import { FLOW } from "./saekData";
 
 const W = 960;
 const H = 520;
 const TOP = 40;
 const NODE_W = 14;
-const GAP = 36;
+// Space between nodes in each column. The arrest column is wider so the bands
+// leaving "Arrest" clear the "No arrest recorded" label.
+const GAPS = [36, 36, 80, 36];
 const PX_PER_CASE = 2.3;
 const COL_X = [0, 235, 470, 705];
-const COLUMNS = ["Cases", "Case status", "Arrest", "Conviction"];
+const COLUMNS = ["Evidence kits", "Case status", "Arrest", "District Attorney action"];
 
 const layout = () => {
   const nodes = [];
@@ -17,7 +18,7 @@ const layout = () => {
   const place = (node, depth) => {
     const h = node.value * PX_PER_CASE;
     const placed = { ...node, depth, x: COL_X[depth], y: nextY[depth], h };
-    nextY[depth] += h + GAP;
+    nextY[depth] += h + GAPS[depth];
     nodes.push(placed);
     let offset = placed.y;
     (node.children || []).forEach((child) => {
@@ -32,32 +33,12 @@ const layout = () => {
 };
 
 const { nodes, links } = layout();
-const pct = (value) => `${((value / TOTAL) * 100).toFixed(1)}%`;
 
 const SaekSankey = () => {
-  const [tip, setTip] = useState(null);
-
-  const show = (e, id, text) => {
-    const box = e.currentTarget.ownerSVGElement.parentElement.getBoundingClientRect();
-    const mark = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX || mark.left + mark.width / 2;
-    const y = e.clientY || mark.top + mark.height / 2;
-    setTip({ id, text, x: Math.max(90, Math.min(box.width - 90, x - box.left)), y: y - box.top });
-  };
-  const handlers = (id, text) => ({
-    tabIndex: 0,
-    role: "img",
-    "aria-label": text,
-    onMouseMove: (e) => show(e, id, text),
-    onFocus: (e) => show(e, id, text),
-    onMouseLeave: () => setTip(null),
-    onBlur: () => setTip(null),
-  });
-
   return (
     <div className="saek-scroll">
       <div className="saek-chart">
-        <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Sankey diagram of case outcomes">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Sankey diagram. Of 170 evidence kits, 132 cases are inactive, 14 are open and 24 were cleared. Of the 24 cleared, 10 led to an arrest. Of the 10 arrests, 3 led to charges, 3 to a motion to revoke and 4 were discharged.">
           {COLUMNS.map((name, i) => (
             <text key={name} x={COL_X[i]} y={18} className="saek-column">{name}</text>
           ))}
@@ -72,8 +53,7 @@ const SaekSankey = () => {
                 d={`M${x0},${l.y0}C${mid},${l.y0} ${mid},${l.y1} ${x1},${l.y1}`}
                 stroke={l.target.color}
                 strokeWidth={l.target.h}
-                strokeOpacity={tip?.id === l.id ? 0.55 : 0.28}
-                {...handlers(l.id, `${l.source.label} → ${l.target.label}: ${l.target.value} of ${l.source.value} cases`)}
+                strokeOpacity={0.28}
               />
             );
           })}
@@ -81,7 +61,6 @@ const SaekSankey = () => {
             <g key={n.id}>
               <rect
                 x={n.x} y={n.y} width={NODE_W} height={n.h} rx={Math.min(3, n.h / 2)} fill={n.color}
-                {...handlers(`node-${n.id}`, `${n.label}: ${n.value} cases (${pct(n.value)} of all cases)`)}
               />
               <text x={n.x + NODE_W + 8} y={n.y + n.h / 2} dominantBaseline="middle" className="saek-label">
                 <tspan className="saek-value">{n.value}</tspan> {n.label}
@@ -89,7 +68,6 @@ const SaekSankey = () => {
             </g>
           ))}
         </svg>
-        {tip && <div className="saek-tip" style={{ left: tip.x, top: tip.y }}>{tip.text}</div>}
       </div>
     </div>
   );

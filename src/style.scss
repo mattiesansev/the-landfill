@@ -2709,51 +2709,42 @@ $hbw-mobile: 770px;
 
 // SAEK DRAFT (unlisted)
 .saek-page {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 32px 16px 48px;
-  line-height: 1.5;
-
-  h1 {
-    font-family: "Outfit", sans-serif;
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.15;
-    color: #1a1a1a;
-    margin: 0 0 12px;
-  }
-
   .saek-draft {
     display: inline-block;
-    margin: 0 0 12px;
+    margin: 16px 95px 0;
     padding: 2px 10px;
-    border: 1px solid #a0aec0;
+    border: 1px solid var(--rule);
     border-radius: 4px;
     font-size: 13px;
+    color: var(--muted-strong);
+    @media (max-width: 850px) { margin: 12px 16px 0; }
   }
 
-  .saek-scroll { overflow-x: auto; margin: 24px 0 8px; }
-  .saek-chart { position: relative; min-width: 800px; }
-  svg { display: block; width: 100%; height: auto; font-family: "Outfit", sans-serif; }
-  .saek-link { fill: none; transition: stroke-opacity 0.15s; }
-  .saek-column { font-size: 14px; fill: #5b6472; }
-  .saek-label { font-size: 15px; fill: #1a1a1a; pointer-events: none; }
+  .app & .single { padding-top: 0; }
+
+  .saek-figure {
+    margin: 40px 15px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    @media (max-width: 850px) { margin: 28px 4px; }
+
+    h2 { margin: 0 0 4px; font-size: 26px; line-height: 1.2; color: var(--ink); }
+    .saek-figure-dek { font-size: 16px; color: var(--muted-strong); }
+    figcaption { font-size: 14px; line-height: 1.5; color: var(--muted-strong); }
+  }
+
+  .saek-scroll { overflow-x: auto; margin: 24px 0 12px; }
+  .saek-chart { min-width: 800px; }
+  svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+  .saek-link { fill: none; }
+  .saek-column { font-size: 14px; fill: var(--muted-strong); }
+  .saek-label { font-size: 15px; fill: var(--ink); }
   .saek-value { font-weight: 700; }
 
-  .saek-tip {
-    position: absolute;
-    transform: translate(-50%, calc(-100% - 12px));
-    padding: 6px 10px;
-    border-radius: 4px;
-    background: #1a1a1a;
-    color: #fff;
-    font-size: 13px;
-    width: max-content;
-    max-width: 180px;
-    pointer-events: none;
+  .saek-datawrapper {
+    margin: 28px 10%;
+    @media (max-width: 850px) { margin: 24px 4px; }
+    iframe { display: block; width: 100%; border: 0; }
   }
-
-  .saek-note { font-size: 14px; color: #5b6472; }
-  summary { cursor: pointer; }
-  table { border-collapse: collapse; margin-top: 12px; }
-  th, td { text-align: left; padding: 4px 24px 4px 0; border-bottom: 1px solid #e2e8f0; }
 }
