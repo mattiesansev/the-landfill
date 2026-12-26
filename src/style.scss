@@ -2763,9 +2763,47 @@ $hbw-mobile: 770px;
     @media (max-width: 850px) { margin-left: 4px; margin-right: 4px; }
   }
 
-  .part-bars {
+  // The left margin holds the year labels, so bars, gridlines and axis share one scale.
+  .count-bars {
+    margin: 20px 12px 20px 52px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+
+    .count-bars-legend {
+      display: flex;
+      gap: 20px;
+      margin: 0 0 12px -52px;
+      font-size: 14px;
+      i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 2px; }
+    }
+    .count-bars-key--part { background: var(--part); }
+    .count-bars-key--total { background: var(--total); }
+
+    .count-bars-rows { position: relative; padding: 4px 0; }
+    .count-bars-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); opacity: 0.6; }
+
+    .count-bars-row { position: relative; height: 28px; margin: 8px 0; }
+    .count-bars-label { position: absolute; left: -52px; line-height: 28px; }
+    .count-bars-total, .count-bars-part { position: absolute; left: 0; border-radius: 0 4px 4px 0; }
+    .count-bars-total { top: 0; height: 28px; background: var(--total); }
+    .count-bars-part { top: 6px; height: 16px; background: var(--part); }
+    .count-bars-value { position: absolute; padding-left: 6px; line-height: 28px; }
+
+    .count-bars-axis {
+      position: relative;
+      height: 22px;
+      border-top: 1px solid var(--muted);
+      font-size: 13px;
+      color: var(--muted-strong);
+      span { position: absolute; top: 4px; transform: translateX(-50%); }
+    }
+    .count-bars-axis-label { font-size: 13px; text-align: center; color: var(--muted-strong); }
+  }
+
+  .rate-table {
     width: 100%;
-    margin: 20px 0 16px;
+    margin: 16px 0;
     border-collapse: collapse;
     font-size: 16px;
     font-variant-numeric: tabular-nums;
@@ -2780,34 +2818,11 @@ $hbw-mobile: 770px;
       clip-path: inset(50%);
     }
 
-    th, td { padding: 6px 0 6px 16px; text-align: right; white-space: nowrap; }
+    th, td { padding: 9px 0 9px 12px; text-align: right; border-bottom: 1px solid var(--rule); }
     th:first-child { padding-left: 0; text-align: left; }
-    thead th { font-size: 14px; font-weight: 400; color: var(--muted-strong); }
+    thead th { font-size: 14px; font-weight: 700; vertical-align: bottom; }
     tbody th { font-weight: 400; }
-    .part-bars-rate { font-weight: 700; }
-
-    .part-bars-plot { width: 100%; }
-    .part-bars-track { position: relative; }
-    .part-bars-total, .part-bars-part { border-radius: 0 4px 4px 0; }
-    .part-bars-total { height: 24px; background: var(--total); }
-    .part-bars-part {
-      position: absolute;
-      top: 50%;
-      height: 12px;
-      transform: translateY(-50%);
-      background: var(--part);
-    }
-
-    .part-bars-key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
-    .part-bars-key--part { background: var(--part); }
-    .part-bars-key--total { background: var(--total); }
-
-    @media (max-width: 850px) {
-      font-size: 14px;
-      th, td { padding-left: 10px; }
-      thead th { font-size: 12px; }
-      .part-bars-key { width: 8px; height: 8px; margin-right: 4px; }
-    }
+    tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
   }
 
   .saek-scroll { overflow-x: auto; margin: 24px 0 12px; }

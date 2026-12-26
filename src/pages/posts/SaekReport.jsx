@@ -2,42 +2,55 @@ import { useEffect } from "react";
 import { authors } from "../../authors/authors";
 import RoundupArticleLayout from "./monthlyRoundup/RoundupArticleLayout";
 import SaekSankey from "./saek/SaekSankey";
-import PartOfTotalBars from "./saek/PartOfTotalBars";
+import CountBars from "./saek/CountBars";
 import { ARRESTS_BY_YEAR, CHARGES_BY_YEAR, TOTAL } from "./saek/saekData";
 
-const csvHref = (partHeading, rows) => `data:text/csv;charset=utf-8,${encodeURIComponent(
-  [`Year of incident,${partHeading},Rape kits`, ...rows.map((r) => `${r.label},${r.part},${r.total}`)].join("\n")
-)}`;
+const sum = (rows, key) => rows.reduce((n, r) => n + r[key], 0);
+const rate = (part, total) => `${((part / total) * 100).toFixed(1)}%`;
+const csvHref = (lines) => `data:text/csv;charset=utf-8,${encodeURIComponent(lines.join("\n"))}`;
 
-// Bars for one outcome (arrests, charges) out of all kits, with its data and sources.
-const KitRateFigure = ({ title, dek, rows, partHeading, csvName, note }) => (
-  <figure className="saek-figure saek-figure--text-width">
-    <h2>{title}</h2>
-    <div className="saek-figure-dek">{dek}</div>
-    <PartOfTotalBars
-      rows={rows}
-      caption={`${partHeading} and rape kits by year of incident, 2020 to 2025`}
-      rowHeading="Year"
-      partHeading={partHeading}
-      totalHeading="Kits"
-      rateHeading="Rate"
-    />
-    <figcaption>
-      {note}{" "}
-      <a href={csvHref(partHeading, rows)} download={csvName}>
-        Download the data (CSV)
-      </a>
-      . Sources:{" "}
-      <a href="https://www.sanfranciscopolice.org/sexual-assault-evidence-kit-saek-reports" target="_blank" rel="noopener noreferrer">
-        SFPD evidence kit reports
-      </a>
-      ;{" "}
-      <a href="https://data.sf.gov/d/czsm-3ei3" target="_blank" rel="noopener noreferrer">
-        District Attorney actions on arrests
-      </a>
-      .
-    </figcaption>
-  </figure>
+const ARRESTS_CSV = csvHref([
+  "Year of incident,Rape kits,Arrests",
+  ...ARRESTS_BY_YEAR.map((r) => `${r.label},${r.total},${r.part}`),
+]);
+
+// Arrests and charges as a share of each year's own kits, with all years last.
+const RATES = ARRESTS_BY_YEAR.map((r, i) => ({
+  label: r.label, kits: r.total, arrests: r.part, charges: CHARGES_BY_YEAR[i].part,
+}));
+const ALL_YEARS = {
+  label: "All years", kits: sum(RATES, "kits"), arrests: sum(RATES, "arrests"), charges: sum(RATES, "charges"),
+};
+const RATES_CSV = csvHref([
+  "Year of incident,Rape kits,Arrests,Charges filed,Arrest rate,Charge rate",
+  ...[...RATES, ALL_YEARS].map((r) =>
+    [r.label, r.kits, r.arrests, r.charges, rate(r.arrests, r.kits), rate(r.charges, r.kits)].join(",")),
+]);
+
+const RateRow = ({ row }) => (
+  <tr>
+    <th scope="row">{row.label}</th>
+    <td>{rate(row.arrests, row.kits)}</td>
+    <td>{rate(row.charges, row.kits)}</td>
+  </tr>
+);
+
+const KitCaption = ({ note, csv, csvName }) => (
+  <figcaption>
+    {note}{" "}
+    <a href={csv} download={csvName}>
+      Download the data (CSV)
+    </a>
+    . Sources:{" "}
+    <a href="https://www.sanfranciscopolice.org/sexual-assault-evidence-kit-saek-reports" target="_blank" rel="noopener noreferrer">
+      SFPD evidence kit reports
+    </a>
+    ;{" "}
+    <a href="https://data.sf.gov/d/czsm-3ei3" target="_blank" rel="noopener noreferrer">
+      District Attorney actions on arrests
+    </a>
+    .
+  </figcaption>
 );
 
 // Unlisted draft: reachable only by URL, and search engines are told to skip it.
@@ -160,27 +173,51 @@ const SaekReport = () => {
           decision. An analysis by the Bay Area Data Dump of actions taken by the District Attorney’s
           office shows an 8% arrest rate for cases related to rape kits between 2020 and 2025.
         </p>
-        <KitRateFigure
-          title="About 8% of rape kits led to an arrest"
-          dek="Kits received and arrests, by year of incident."
-          rows={ARRESTS_BY_YEAR}
-          partHeading="Arrests"
-          csvName="sf-rape-kit-arrests-2020-2025.csv"
-          note="Some kits have more than one arrest record."
-        />
+        <figure className="saek-figure saek-figure--text-width">
+          <h2>Few rape kits led to an arrest</h2>
+          <div className="saek-figure-dek">Rape kits received and arrests, by year of incident.</div>
+          <CountBars
+            rows={ARRESTS_BY_YEAR}
+            totalLabel="Rape kits"
+            partLabel="Arrests"
+            axisLabel="Count"
+          />
+          <KitCaption
+            note="Some kits have more than one arrest record."
+            csv={ARRESTS_CSV}
+            csvName="sf-rape-kit-arrests-2020-2025.csv"
+          />
+        </figure>
         <p>
           Not all arrests end in charges being filed, with some cases being dismissed or needing
           further investigation. Overall, 5% of rape kits have ended in charges being filed by the
           District Attorney. By year, that share ranged from about 3% to 7%.
         </p>
-        <KitRateFigure
-          title="About 5% of rape kits led to charges"
-          dek="Kits received and charges filed, by year of incident."
-          rows={CHARGES_BY_YEAR}
-          partHeading="Charges"
-          csvName="sf-rape-kit-charges-2020-2025.csv"
-          note="Some kits have more than one charge record."
-        />
+        <figure className="saek-figure saek-figure--text-width">
+          <h2>About 8% of rape kits led to an arrest, and 5% to charges</h2>
+          <div className="saek-figure-dek">Share of each year’s rape kits, by year of incident.</div>
+          <table className="rate-table">
+            <caption>Share of rape kits that led to an arrest and to charges, 2020 to 2025</caption>
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Led to an arrest</th>
+                <th scope="col">Led to charges</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RATES.map((r) => <RateRow key={r.label} row={r} />)}
+            </tbody>
+            <tfoot>
+              <RateRow row={ALL_YEARS} />
+            </tfoot>
+          </table>
+          <KitCaption
+            note="Based on arrest and charge records. Some kits have more than one."
+            csv={RATES_CSV}
+            csvName="sf-rape-kit-rates-2020-2025.csv"
+          />
+        </figure>
         <p>
           Based on the state definition of probable cause, more cases should be reaching the District
           Attorney. Supervisor Bilal Mahmood recognized this incongruence between state and local
