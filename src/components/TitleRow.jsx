@@ -49,6 +49,9 @@ const TitleRow = () => {
             {label}
           </Link>
         ))}
+        <Link className={location.pathname === "/calendar" ? "active" : ""} to="/calendar">
+          Calendar
+        </Link>
         <Link to="/post/about">About</Link>
         <Link to="/post/contact">Contact</Link>
       </nav>

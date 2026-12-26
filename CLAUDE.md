@@ -45,6 +45,17 @@ Optional fields:
 - In article pages, put the one-sentence summary under the title in `<p className="dek">` and use `className="subtitle"` only for section headings ("Background", "Hearing", ...). `.subtitle` is heading-sized (45px), so a summary in it renders huge. Roundup stories get this automatically by passing `subtitle="..."` to `RoundupArticleLayout`.
 - `dist/` is build output and is gitignored; Netlify builds the site. Commit `package-lock.json` whenever dependencies change.
 
+## City Calendar (`/calendar`)
+
+Shows upcoming votes, deadlines and elections. Everything on it comes from `src/content/cityCalendar.js`; the page is `src/pages/CityCalendar.jsx`, its four views are in `src/components/calendar/` (`/calendar?view=next|month|decisions|clock`), and styles are in `src/styles/_calendar.scss`.
+
+- Every date, meeting and decision step needs a `source` link, shown by `Sources.jsx`. Link to the exact page of a PDF with `at(SOURCES.x, page)`. If the 2027 (or later) date isn't published, use `status: "expected"` and say in `basis` what the estimate rests on.
+- The mayor and the Board change schedules, so use the adopted version. The Board's 2027 schedule was amended on December 10, 2026, and the version in the agenda packet is out of date.
+- Update `CHECKED_ON` after comparing the dates with their sources.
+- `act` says how a resident can take part (`speak`, `watch`, `vote`, `pay`). Only use `speak` if the source says public comment is taken. `key: true` marks the few biggest dates, shown in "Don't miss".
+- `DECISIONS` feeds "Follow a decision". Its dates are separate from `EVENTS`, so change both.
+- Past dates drop off by themselves. Add next year's meeting schedules each December.
+
 ## Adding Weekly Supervisor Meeting Minutes
 
 When the user asks to add a new Board of Supervisors meeting to the website, follow these steps:
