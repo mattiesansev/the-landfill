@@ -241,7 +241,7 @@ const SaekReport = () => {
           outside departments.
         </p>
         <p>
-          Assistant Captain Jones promised, after receiving approval from the City Attorney’s office,
+          Assistant Chief Jones promised, after receiving approval from the City Attorney’s office,
           to review inactive cases with DOSW and the Mayor’s Office of Victim’s Rights.
         </p>
         <p>
