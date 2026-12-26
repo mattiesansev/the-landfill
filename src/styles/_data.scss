@@ -1,0 +1,549 @@
+// Data Library page (/data) and the shared <DataChart>, which articles can use too.
+$tablet: 900px;
+$phone: 620px;
+
+.app .data-chart {
+  --button: var(--green-strong);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 20px 0 18px;
+  border-top: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-align: left;
+
+  // The markup avoids <p>, because articles restyle every paragraph inside them.
+  line-height: 1.45;
+
+  .data-chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    flex: 1 1 200px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .data-chart-views {
+    display: flex;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+
+    button {
+      padding: 7px 11px;
+      border: 0;
+      border-radius: 3px;
+      background: none;
+      color: var(--muted-strong);
+      font-size: 13px;
+      cursor: pointer;
+
+      &[aria-pressed="true"] {
+        background: var(--lime-soft);
+        color: var(--ink);
+        font-weight: 700;
+      }
+    }
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--button);
+    outline-offset: 2px;
+  }
+
+  // Holds the space while a chart loads, so the page doesn't jump.
+  .data-chart-body {
+    flex: 1;
+    min-height: 330px;
+  }
+
+  .data-chart-takeaway {
+    font-size: 16px;
+  }
+
+  .data-chart-period {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .data-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 10px;
+    font-size: 13px;
+
+    i {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-right: 6px;
+      border-radius: 2px;
+    }
+  }
+
+  .recharts-responsive-container {
+    margin-top: 14px;
+  }
+
+  .data-chart-tooltip {
+    display: grid;
+    gap: 3px;
+    padding: 9px 12px;
+    border: 1px solid var(--ink);
+    background: var(--white);
+    font-size: 13px;
+
+    i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 6px;
+      border-radius: 2px;
+    }
+  }
+
+  .data-chart-message {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    min-height: 330px;
+    color: var(--muted);
+    font-size: 14px;
+
+    button {
+      padding: 7px 14px;
+      border: 1px solid var(--button);
+      border-radius: 4px;
+      background: none;
+      color: var(--button);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  }
+
+  .data-chart-stat {
+    padding: 28px 0;
+    font-size: 18px;
+
+    strong {
+      display: block;
+      font-size: 72px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+  }
+
+  .data-chart-table {
+    max-height: min(70vh, 560px);
+    margin-top: 14px;
+    overflow: auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      padding: 6px 12px 6px 0;
+      border-bottom: 1px solid var(--rule);
+      text-align: right;
+    }
+
+    th:first-child {
+      text-align: left;
+    }
+
+    tbody th {
+      font-weight: 400;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+    }
+  }
+
+  .data-chart-cut {
+    padding: 10px 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 6px;
+    margin-top: 14px;
+    color: var(--muted-strong);
+    font-size: 13px;
+    text-align: left;
+
+    a {
+      color: var(--button);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  .data-chart-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--button);
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+  }
+}
+
+// In an article, line up with the paragraphs.
+.app .single .content .data-chart {
+  width: auto;
+  height: auto;
+  margin: 36px 10%;
+
+  @media (max-width: 850px) {
+    margin: 28px 0;
+  }
+
+  .data-chart-views button[aria-pressed="true"] {
+    background: var(--lime-soft);
+  }
+}
+
+.app .rank-chart {
+  margin-top: 14px;
+  font-size: 14px;
+
+  .rank-chart-row {
+    display: grid;
+    grid-template-columns: minmax(0, min(38%, 240px)) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    height: 31px;
+  }
+
+  .rank-chart-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // The right side is kept clear so the longest bar still has room for its number.
+  .rank-chart-track {
+    display: flex;
+    align-items: center;
+    padding-right: 84px;
+
+    i {
+      flex: none;
+      min-width: 2px;
+      height: 18px;
+      border-radius: 0 3px 3px 0;
+      background: var(--chart-1);
+    }
+
+    b {
+      margin-left: 7px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  .rank-chart-more {
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green-strong);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+}
+
+.app .data-library {
+  box-sizing: border-box;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 56px 24px 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+
+  @media (max-width: $phone) {
+    padding: 32px 16px 0;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 4.5vw, 72px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .data-dek {
+    max-width: 720px;
+    margin: 0;
+    color: var(--muted-strong);
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .data-intro {
+    margin-bottom: 48px;
+
+    .data-dek {
+      margin-top: 16px;
+      font-size: clamp(19px, 1.8vw, 26px);
+    }
+  }
+
+  .data-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px 28px;
+    margin-top: 28px;
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+    }
+
+    a {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--lime);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+  }
+
+  .data-jump button,
+  .data-more,
+  .dataset-search button {
+    padding: 8px 14px;
+    border: 1px solid var(--green-strong);
+    border-radius: 4px;
+    background: none;
+    color: var(--green-strong);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  // Keeps targets clear of the sticky site header.
+  .data-part,
+  .data-section,
+  .data-grid-item,
+  .dataset-search {
+    scroll-margin-top: 100px;
+  }
+
+  .data-more {
+    margin-top: 32px;
+  }
+
+  .data-part {
+    margin-bottom: 72px;
+    padding-top: 26px;
+    border-top: 2px solid var(--ink);
+
+    > h2 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 3.4vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    > .data-dek {
+      margin-bottom: 32px;
+    }
+  }
+
+  .data-section {
+    padding: 20px 0;
+    border-top: 1px solid var(--ink);
+
+    > h3 {
+      margin: 0;
+    }
+
+    > h3 button {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: clamp(22px, 2vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-align: left;
+      cursor: pointer;
+
+      span {
+        flex: 1;
+      }
+
+      small {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      i {
+        width: 11px;
+        height: 11px;
+        margin: 0 8px;
+        border: solid var(--ink);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+
+      &[aria-expanded="true"] i {
+        transform: rotate(-135deg);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--green-strong);
+        outline-offset: 4px;
+      }
+    }
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 52px;
+    margin-top: 32px;
+
+    @media (max-width: $tablet) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .data-reports,
+  .dataset-search {
+    a {
+      color: var(--green-strong);
+      text-underline-offset: 2px;
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 52px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+
+      @media (max-width: $tablet) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2px 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 15px;
+
+      span {
+        color: var(--muted-strong);
+        font-size: 13px;
+      }
+    }
+  }
+
+  .data-reports {
+    margin-top: 44px;
+
+    h4 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted-strong);
+      font-size: 15px;
+    }
+  }
+
+  .dataset-search {
+    padding-top: 26px;
+    border-top: 2px solid var(--ink);
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 20px;
+      padding: 12px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 20px;
+    }
+  }
+}

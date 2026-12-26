@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+import { Suspense, lazy } from "react"
 import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom"
 import Home from "./pages/Home"
 import Footer from "./components/Footer"
@@ -6,6 +6,8 @@ import TitleRow from "./components/TitleRow"
 import Contact from "./pages/Contact"
 import { articles, getSectionLabel } from "./content/articles"
 import "./style.scss"
+
+const DataLibrary = lazy(() => import("./pages/DataLibrary"))
 
 const Layout = () => (
   <>
@@ -50,6 +52,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: "/", element: <Home /> },
+      { path: "/data", element: <DataLibrary /> },
       { path: "/post/contact", element: <Contact /> },
       ...articleRoutes,
     ],
