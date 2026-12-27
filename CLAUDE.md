@@ -55,6 +55,8 @@ Shows upcoming votes, deadlines and elections. Everything on it comes from `src/
 - `act` says how a resident can take part (`speak`, `watch`, `vote`, `pay`). Only use `speak` if the source says public comment is taken. `key: true` marks the few biggest dates, shown in "Don't miss".
 - `DECISIONS` feeds "Follow a decision". Its dates are separate from `EVENTS`, so change both.
 - Past dates drop off by themselves. Add next year's meeting schedules each December.
+- **Choosing a design:** `/calendar?option=finder|explainer|notices` shows three alternatives to the current page, with a switcher bar at the bottom. They live in `src/components/calendar/options/` and `src/styles/_calendar-options.scss`. Before merging, keep the chosen one and delete the others and `OptionSwitcher.jsx`.
+- `topics`, `body`, `time` and `place` on events, and the `TOPICS` list, feed those options. Give a `time` or `place` only if a source does.
 
 ## Adding Weekly Supervisor Meeting Minutes
 
